@@ -48,7 +48,7 @@ const UI = {
         </div>`;
       o.querySelector('p').textContent = msg;
       o.querySelector('.c-no').textContent = i18n.t('no');
-      o.querySelector('.c-si').textContent = i18n.t('si');
+      o.querySelector('.c-si').textContent = i18n.t(tipoSi === 'danger' ? 'si' : 'si_ok');
       const fin = v => { o.classList.remove('in'); setTimeout(() => o.remove(), 200); res(v); };
       o.querySelector('.c-no').addEventListener('click', () => fin(false));
       o.querySelector('.c-si').addEventListener('click', () => fin(true));

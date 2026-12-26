@@ -33,9 +33,10 @@ const Offline = {
     try {
       const c = await caches.open(this.TILES);
       const n = (await c.keys()).length;
+      const u = navigator.storage && navigator.storage.estimate ? (await navigator.storage.estimate()).usage : 0;
       el.textContent = i18n.t('mapa_off_estado')
         .replace('{n}', n)
-        .replace('{mb}', Math.max(1, Math.round(n * 0.015)));
+        .replace('{mb}', Math.max(1, Math.round(u ? u / 1048576 : n * 0.03)));
     } catch (e) { el.textContent = ''; }
   },
 
@@ -56,6 +57,12 @@ const Offline = {
     const orig = btn.textContent;
     btn.disabled = true;
     try {
+      if (Mapa.motor === 'gl') {
+        await this._traer(await this._urlsGL([[lat, lng]], 16), p => { btn.textContent = i18n.t('mapa_off_prog').replace('{p}', p); });
+        UI.toast(i18n.t('mapa_off_ok'), 'ok');
+        btn.textContent = orig; btn.disabled = false; this._bajando = false; this.refrescarEstado();
+        return;
+      }
       const urls = this._urlsZona(lat, lng);
       const c = await caches.open(this.TILES);
       let hechas = 0;
@@ -80,6 +87,48 @@ const Offline = {
     btn.disabled = false;
     this._bajando = false;
     this.refrescarEstado();
+  },
+
+  // ---------- Mapa 3D (v0.28): trozos vectoriales ----------
+  // El mapa entero cabe en el zoom 14 (los demás niveles se dibujan a partir
+  // de él), así que una zona pesa mucho menos que con las imágenes de antes.
+
+  // Al empezar a navegar se guarda sola la franja de mapa de la ruta: si se va
+  // la cobertura a mitad, el mapa y la guía siguen.
+  async bajarRuta(r) {
+    if (Mapa.motor !== 'gl' || this._bajandoRuta) return;
+    this._bajandoRuta = true;
+    try {
+      const pts = [];
+      for (let s = 0; s <= r.dist; s += 700) { const q = Geo.puntoEn(r.coords, r.ac, s); pts.push([q.lat, q.lng]); }
+      await this._traer((await this._urlsGL(pts, 0.6)).slice(0, 500));
+    } catch (e) { /* sin red: se guardará lo que se vaya viendo */ }
+    this._bajandoRuta = false;
+  },
+  async _urlsGL(puntos, rKm) {
+    const tj = await (await fetch('https://tiles.openfreemap.org/planet')).json();
+    const set = new Set();
+    puntos.forEach(([lat, lng]) => {
+      for (let z = 14; z >= 6; z--) {
+        const dLat = rKm / 111.32, dLng = rKm / (111.32 * Math.cos(lat * Math.PI / 180));
+        for (let x = this._tileX(lng - dLng, z); x <= this._tileX(lng + dLng, z); x++)
+          for (let y = this._tileY(lat + dLat, z); y <= this._tileY(lat - dLat, z); y++)
+            set.add(tj.tiles[0].replace('{z}', z).replace('{x}', x).replace('{y}', y));
+      }
+    });
+    return [...set];
+  },
+  // Pedirlos basta: el service worker los guarda al pasar
+  async _traer(urls, progreso) {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) throw new Error('sin sw');
+    let mal = 0;
+    for (let i = 0; i < urls.length; i += 4) {
+      const r = await Promise.allSettled(urls.slice(i, i + 4).map(u => fetch(u)));
+      mal += r.filter(x => x.status === 'rejected').length;
+      if (mal > 12) throw new Error('sin red');
+      if (progreso) progreso(Math.round(Math.min(i + 4, urls.length) / urls.length * 100));
+      await new Promise(ok => setTimeout(ok, 60));
+    }
   },
 
   // URL de un trozo del estilo de mapa ACTIVO, sin subdominio (la misma clave

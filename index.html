@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="vendor/maplibre-gl.css" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -55,20 +56,34 @@
       <div id="nav-loading" class="nav-loading" style="display:none"><i></i><i></i><i></i></div>
       <div id="nav-results" class="nav-results" style="display:none"></div>
       <div id="nav-info" class="nav-info" style="display:none">
-        <div class="nav-info-data"><b id="nav-dist"></b><span id="nav-time"></span></div>
-        <span id="nav-rain" class="nav-rain" style="display:none"></span>
+        <div class="ni-cab">
+          <b id="nav-nombre"></b>
+          <span id="nav-rain" class="nav-rain" style="display:none"></span>
+          <button id="nav-cancel" class="nav-cancel" aria-label="Cancelar">✕</button>
+        </div>
+        <div id="nav-rutas" class="nav-rutas"></div>
+        <div class="ni-op">
+          <button id="nav-peajes" class="chip" data-i18n="r_evitar_peajes">Sin peajes</button>
+          <button id="nav-autop" class="chip" data-i18n="r_evitar_autop">Sin autopistas</button>
+          <button id="nav-parada" class="chip" data-i18n="r_parada">＋ Parada</button>
+          <button id="nav-ver" class="chip" data-i18n="r_pasos">Ver giros</button>
+        </div>
+        <div id="nav-pasos" class="nav-pasos" style="display:none"></div>
         <button id="nav-start" class="nav-start" data-i18n="nav_comenzar">Comenzar navegación</button>
-        <button id="nav-cancel" class="nav-cancel" aria-label="Cancelar">✕</button>
       </div>
 
       <!-- Banner de la guía giro a giro (solo visible navegando) -->
       <div id="nav-guide" class="nav-guide" style="display:none">
-        <span class="ng-arrow" id="ng-arrow">⬆</span>
-        <div class="ng-text">
-          <b id="ng-dist"></b>
-          <span id="ng-inst"></span>
+        <div class="ng-fila">
+          <span class="ng-arrow" id="ng-arrow"></span>
+          <div class="ng-text">
+            <div><b id="ng-dist"></b><i id="ng-salida" class="ng-salida" style="display:none"></i></div>
+            <span id="ng-inst"></span>
+          </div>
+          <button id="ng-voice" class="ng-voice" aria-label="Voz">🔊</button>
         </div>
-        <button id="ng-voice" class="ng-voice" aria-label="Voz">🔊</button>
+        <div id="ng-carriles" class="ng-carriles" style="display:none"></div>
+        <div id="ng-luego" class="ng-luego" style="display:none"></div>
       </div>
 
       <!-- Clima actual (Open-Meteo): temperatura + aviso de lluvia -->
@@ -77,8 +92,34 @@
       <!-- Inclinación en vivo (solo en modo conducción) -->
       <div id="lean-pill" class="lean-pill"><span id="lean-val">0°</span><small id="lean-label">inclinación</small></div>
 
-      <!-- Hora de llegada (solo navegando) -->
-      <div id="eta-pill" class="eta-pill" style="display:none"></div>
+      <!-- Llegada · minutos · distancia (solo navegando) -->
+      <div id="eta-pill" class="eta-pill" style="display:none">
+        <b id="eta-min"></b><span><i id="eta-hora"></i> · <i id="eta-dist"></i></span>
+      </div>
+
+      <!-- Límite de la vía y calle por la que voy (conduciendo) -->
+      <div id="limite" class="limite" style="display:none"><small>LIMIT</small><b id="limite-num"></b></div>
+      <div id="calle" class="calle" style="display:none"></div>
+
+      <!-- Brújula: el mapa gira conmigo ↔ norte arriba -->
+      <button id="btn-brujula" class="btn-mapa btn-brujula" data-i18n-title="brujula" title="Brújula">
+        <svg id="brujula-aguja" viewBox="0 0 24 24"><path d="M12 3l3.5 9h-7z" fill="#ff3b5c"/><path d="M12 21l3.5-9h-7z" fill="#dfe5f1"/></svg>
+      </button>
+      <button id="btn-ubicar" class="btn-mapa btn-ubicar" data-i18n-title="ubicar" title="Mi posición">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      </button>
+
+      <!-- Gasolina / comida / café sin parar la navegación -->
+      <button id="btn-via" class="btn-mapa btn-via" data-i18n-title="via_titulo" title="Paradas">⛽</button>
+      <div id="via-panel" class="via-panel" style="display:none">
+        <div class="via-cab">
+          <button class="chip" data-via="gas">⛽ <span data-i18n="nav_chip_gas">Gasolinera</span></button>
+          <button class="chip" data-via="food">🍔 <span data-i18n="nav_chip_food">Comida</span></button>
+          <button class="chip" data-via="cafe">☕ <span data-i18n="nav_chip_cafe">Café</span></button>
+          <button id="via-cerrar" class="nav-cancel" aria-label="Cerrar">✕</button>
+        </div>
+        <div id="via-lista"></div>
+      </div>
 
       <!-- Re-centrar el mapa en mi posición (aparece al arrastrar el mapa conduciendo) -->
       <button id="btn-recentrar" class="btn-recentrar" style="display:none">⌖ <span data-i18n="recentrar">Re-centrar</span></button>
@@ -209,6 +250,7 @@
           <h4>🗺️ <span data-i18n="aj_mapa">Mapa</span></h4>
           <p class="aj-nota" data-i18n="mapa_estilo">Estilo del mapa</p>
           <div class="aj-chips" id="estilo-chips">
+            <button class="chip" data-estilo="auto">🌓 <span data-i18n="estilo_auto">Automático</span></button>
             <button class="chip" data-estilo="oscuro">🌙 <span data-i18n="estilo_oscuro">Oscuro</span></button>
             <button class="chip" data-estilo="dia">☀️ <span data-i18n="estilo_dia">Día</span></button>
             <button class="chip" data-estilo="clasico">🗺️ <span data-i18n="estilo_clasico">Clásico</span></button>
@@ -226,6 +268,7 @@
             <input type="checkbox" id="vel-on">
             <span data-i18n="vel_activar">Avisarme con voz si supero el límite</span>
           </label>
+          <p class="aj-nota" data-i18n="vel_nota">Si la vía tiene límite conocido se usa ese; si no, el tuyo:</p>
           <div class="vel-row">
             <input id="vel-lim" type="number" inputmode="numeric" min="10" class="aj-input">
             <span id="vel-unit" class="vel-unit">mph</span>
@@ -384,6 +427,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="vendor/maplibre-gl.js"></script>
   <script src="js/config.js"></script>
   <script src="js/units.js"></script>
   <script src="js/i18n.js"></script>
@@ -392,7 +436,10 @@
   <script src="js/sos.js"></script>
   <script src="js/offline.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/geo.js"></script>
   <script src="js/map.js"></script>
+  <script src="js/mapgl.js"></script>
+  <script src="js/ruta.js"></script>
   <script src="js/rank.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/store.js"></script>

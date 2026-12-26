@@ -1596,3 +1596,168 @@ body.driving .btn-pista {
   .pg-center b { font-size: 3rem; }
   .lap-now b { font-size: 1.8rem; }
 }
+
+/* ============================================================
+   v0.28 — GPS NUEVO: mapa 3D, carriles, límites, paradas
+   ============================================================ */
+.maplibregl-map { font: inherit; }
+.maplibregl-ctrl-attrib { font-size: 10px; }
+.maplibregl-ctrl-bottom-left { z-index: 1; }
+body.driving .maplibregl-ctrl-bottom-left { bottom: env(safe-area-inset-bottom); }
+.mk-rot.gl { transition: none; }
+.dest-pin { pointer-events: none; }
+
+/* Panel de rutas: hoja inferior, encima de los datos y del botón Iniciar */
+.nav-info {
+  display: block; top: auto; bottom: 0; left: 0; right: 0;
+  border-radius: 20px 20px 0 0; border-width: 1px 0 0;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.5);
+  max-height: 78%; overflow-y: auto;
+}
+.ni-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ni-cab b { flex: 1; min-width: 0; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-rutas { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.nav-rutas::-webkit-scrollbar { display: none; }
+.nav-rutas .nav-msg { width: 100%; }
+.ruta-card {
+  flex: 1 0 128px; text-align: left; cursor: pointer; color: var(--text);
+  background: var(--surface-3); border: 2px solid rgba(255, 255, 255, 0.08); border-radius: 14px;
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 2px;
+}
+.ruta-card.on { border-color: #1a8cff; background: rgba(26, 140, 255, 0.16); }
+.ruta-card b { font-family: var(--font-sport); font-size: 1.3rem; line-height: 1.1; }
+.ruta-card span { font-size: 0.78rem; color: #c3cad8; white-space: nowrap; }
+.ruta-card small { font-size: 0.7rem; color: #33e08a; }
+.ni-op { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.ni-op .chip, .via-cab .chip {
+  background: var(--surface-3); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text);
+  border-radius: 999px; padding: 9px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.ni-op .chip.on { border-color: var(--accent); background: rgba(255, 92, 42, 0.2); }
+.nav-info .nav-start { width: 100%; padding: 16px; font-size: 1rem; }
+.nav-start:disabled { opacity: 0.45; }
+.nav-pasos { max-height: 34vh; overflow-y: auto; margin-bottom: 10px; }
+.paso { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.86rem; }
+.paso p { flex: 1; margin: 0; }
+.paso em { color: var(--muted); font-style: normal; white-space: nowrap; font-size: 0.78rem; }
+.paso svg { width: 24px; height: 24px; display: block; }
+
+/* Botones redondos sobre el mapa */
+.btn-mapa {
+  position: absolute; right: 12px; z-index: 1000; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: var(--text);
+  background: rgba(20, 25, 37, 0.92); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: var(--shadow);
+  font-size: 1.25rem; padding: 0;
+}
+.btn-mapa svg { width: 24px; height: 24px; }
+.btn-ubicar { top: 116px; }
+.btn-brujula, .btn-via { display: none; }
+body.driving .btn-ubicar { display: none; }
+body.driving .btn-mapa { z-index: 12; width: 54px; height: 54px; background: rgba(12, 16, 25, 0.8); }
+body.driving .btn-brujula { display: grid; right: 14px; bottom: calc(222px + env(safe-area-inset-bottom)); }
+body.driving .btn-via { display: grid; right: 14px; bottom: calc(159px + env(safe-area-inset-bottom)); font-size: 1.5rem; }
+
+/* Navegando, la instrucción ocupa el sitio de honor y sobra la barra de datos */
+body.driving.navigating .stats-grid { display: none; }
+body.driving .nav-guide {
+  top: calc(10px + env(safe-area-inset-top)); padding: 0; overflow: hidden;
+  background: rgba(6, 78, 49, 0.95);
+}
+.ng-fila { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; }
+.nav-guide .ng-arrow { min-width: 0; }
+.nav-guide .ng-arrow svg { width: 58px; height: 58px; display: block; }
+.nav-guide .ng-text b { font-size: 2rem; line-height: 1; }
+.nav-guide .ng-text > span {
+  font-size: 1.12rem; font-weight: 600; white-space: normal; margin-top: 3px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2;
+}
+.ng-salida {
+  font-style: normal; font-weight: 700; font-size: 0.86rem; margin-left: 10px; vertical-align: 5px;
+  background: #ffd23a; color: #1b1b1b; border-radius: 6px; padding: 2px 8px;
+}
+.nav-guide .ng-voice { flex: none; width: 48px; height: 48px; }
+.ng-carriles { justify-content: center; gap: 3px; background: rgba(0, 0, 0, 0.32); padding: 7px 10px; }
+.ng-carriles i { display: block; padding: 0 5px; opacity: 0.32; border-left: 1px dashed rgba(255, 255, 255, 0.5); }
+.ng-carriles i:first-child { border-left: none; }
+.ng-carriles i.ok { opacity: 1; }
+.ng-carriles svg { width: 28px; height: 28px; display: block; }
+.ng-luego { align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.2); padding: 6px 16px; font-weight: 700; font-size: 0.95rem; }
+.ng-luego svg { width: 24px; height: 24px; }
+
+/* Llegada: minutos en grande, hora y distancia debajo */
+body.driving .eta-pill {
+  left: 160px; right: 80px; transform: none; bottom: calc(94px + env(safe-area-inset-bottom));
+  flex-direction: column; align-items: center; border-radius: 16px; padding: 7px 8px; line-height: 1.15; gap: 0;
+  background: rgba(12, 16, 25, 0.85);
+}
+.eta-pill b { color: #33e08a; font-size: 1.35rem; }
+.eta-pill span { font-size: 0.8rem; color: #d5dbe8; }
+.eta-pill i { font-style: normal; }
+
+/* Señal del límite: rectangular (EE. UU.) o redonda con borde rojo */
+.limite { display: none; }
+body.driving .limite {
+  position: absolute; left: 102px; bottom: calc(98px + env(safe-area-inset-bottom)); z-index: 13;
+  min-width: 44px; height: 52px; border-radius: 8px; background: #fff; color: #111; border: 3px solid #111;
+  box-shadow: 0 0 0 2px #fff, 0 6px 16px rgba(0, 0, 0, 0.5);
+  flex-direction: column; align-items: center; justify-content: center; line-height: 1; padding: 0 4px;
+}
+.limite small { font-size: 0.5rem; font-weight: 800; letter-spacing: 0.3px; }
+.limite b { font-size: 1.35rem; font-weight: 800; }
+body.driving .limite.redondo { width: 50px; height: 50px; border-radius: 50%; border: 6px solid #e01b2f; }
+.limite.redondo small { display: none; }
+.limite.redondo b { font-size: 1.1rem; }
+
+/* Calle por la que voy */
+.calle { display: none; }
+body.driving .calle {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 10; max-width: 52%;
+  bottom: calc(166px + env(safe-area-inset-bottom));
+  background: rgba(12, 16, 25, 0.8); color: #fff; border-radius: 999px; padding: 6px 14px;
+  font-weight: 700; font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.driving .btn-recentrar { bottom: calc(206px + env(safe-area-inset-bottom)); }
+
+/* Paradas en marcha: botones grandes, se usan con guantes */
+.via-panel { display: none; }
+body.driving .via-panel {
+  position: absolute; left: 10px; right: 10px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40;
+  background: rgba(16, 20, 31, 0.98); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px;
+  padding: 10px; max-height: 62%; overflow-y: auto; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.6);
+}
+.via-cab { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; overflow-x: auto; }
+.via-cab .chip { padding: 12px; }
+.via-cab .nav-cancel { margin-left: auto; width: 46px; height: 46px; }
+.via-panel .nav-result { padding: 16px 10px; font-size: 1rem; }
+
+/* Teléfono tumbado: la guía a la izquierda y el mapa libre a la derecha */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.driving .nav-guide { right: auto; width: 46%; }
+  body.driving .calle, body.driving .lean-pill { display: none !important; }
+  body.driving .controls { left: auto; width: 210px; }
+  body.driving .eta-pill { left: auto; right: 84px; width: 170px; }
+  body.driving .btn-brujula { bottom: auto; top: 12px; }
+}
+
+/* Sobre el mapa claro los paneles translúcidos no se leían: más opacos */
+body.driving .stat.big, body.driving .lean-pill, body.driving .stats-grid,
+body.driving .btn-pista, body.driving .rec-pill { background: rgba(12, 16, 25, 0.86); }
+.mk-rot.gl svg { width: 42px; height: 42px; }
+.rutas-fab { top: 78px; }
+.weather-chip { top: 78px; }
+.btn-ubicar { top: 126px; }
+.ni-op { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.ni-op::-webkit-scrollbar { display: none; }
+.ni-op .chip { padding: 9px 10px; font-size: 0.76rem; flex: none; }
+#rm-map.noche .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+
+/* Las ventanas quedaban por debajo del buscador y de los botones del mapa */
+.modal { z-index: 1240; }
+.confirm-overlay { z-index: 1290; }
+.toasts { z-index: 1295; }
+
+.nav-info .nav-start { position: sticky; bottom: 0; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .nav-info { left: 50%; border-radius: 20px 0 0 0; max-height: calc(100% - 70px); padding-top: 8px; }
+}

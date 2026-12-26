@@ -1,9 +1,9 @@
 // Service Worker — cachea la app para que funcione sin conexión.
 // Desde v16 también guarda los trozos de mapa que vas viendo (caché
 // msp-tiles), así el mapa de tus zonas funciona sin internet.
-const CACHE = 'motosportpro-v29';
+const CACHE = 'motosportpro-v30';
 const TILES = 'msp-tiles';
-const TILES_MAX = 4500;   // tope de trozos guardados (~70 MB)
+const TILES_MAX = 3000;   // tope de trozos guardados
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,12 @@ const ASSETS = [
   './js/sos.js',
   './js/offline.js',
   './js/storage.js',
+  './js/geo.js',
   './js/map.js',
+  './js/mapgl.js',
+  './js/ruta.js',
+  './vendor/maplibre-gl.js',
+  './vendor/maplibre-gl.css',
   './js/rank.js',
   './js/nav.js',
   './js/store.js',
@@ -61,18 +66,21 @@ self.addEventListener('activate', e => {
     caches.keys().then(keys =>
       // OJO: la caché de mapas (TILES) se conserva entre versiones
       Promise.all(keys.filter(k => k !== CACHE && k !== TILES).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    // Trozos viejos de CARTO: llevan pintado "API KEY REQUIRED"
+    ).then(() => caches.open(TILES)).then(c => c.keys().then(ks =>
+      Promise.all(ks.filter(k => k.url.includes('cartocdn.com')).map(k => c.delete(k))))
+    ).catch(() => {}).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', e => {
   const url = e.request.url;
 
-  // Trozos de mapa (OSM clásico + estilos CARTO oscuro/día): primero la caché
+  // Trozos de mapa (OSM clásico): primero la caché
   // (mapas sin conexión), si no hay se descarga y se guarda. Se normaliza el
-  // subdominio a/b/c/d para que el mismo trozo valga venga de donde venga.
-  if (url.includes('tile.openstreetmap.org') || url.includes('basemaps.cartocdn.com')) {
-    const clave = url.replace(/:\/\/[abc]\.tile\./, '://tile.').replace(/:\/\/[abcd]\.basemaps\./, '://basemaps.');
+  // subdominio a/b/c para que el mismo trozo valga venga de donde venga.
+  if (url.includes('tile.openstreetmap.org')) {
+    const clave = url.replace(/:\/\/[abc]\.tile\./, '://tile.');
     e.respondWith(
       caches.open(TILES).then(c =>
         c.match(clave).then(hit => hit || fetch(e.request).then(resp => {
@@ -90,6 +98,36 @@ self.addEventListener('fetch', e => {
         }))
       )
     );
+    return;
+  }
+
+  // Mapa 3D (OpenFreeMap). La dirección de los trozos lleva la fecha de la
+  // versión del mapa: se quita de la clave para que lo descargado siga valiendo.
+  if (url.startsWith('https://tiles.openfreemap.org/')) {
+    const indice = /\/planet$|\/styles\//.test(url);
+    const clave = url.replace(/\/planet\/[^/]+\//, '/planet/v/');
+    e.respondWith(caches.open(TILES).then(async c => {
+      const hit = await c.match(clave);
+      const edad = hit ? Date.now() - (+hit.headers.get('x-msp-t') || 0) : Infinity;
+      // Trozos: valen 45 días. Índice y estilo: siempre el último si hay red.
+      if (hit && !indice && edad < 45 * 86400000) return hit;
+      try {
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), hit ? 3000 : 20000);
+        const r = await fetch(url, { signal: ctl.signal });
+        const cuerpo = await r.blob();
+        clearTimeout(t);
+        const h = { 'content-type': r.headers.get('content-type') || '', 'x-msp-t': String(Date.now()) };
+        if (r.ok) {
+          e.waitUntil(c.put(clave, new Response(cuerpo, { headers: h })).then(() => {
+            if (Math.random() < 0.01) return c.keys().then(ks => {
+              if (ks.length > TILES_MAX) return Promise.all(ks.slice(0, ks.length - TILES_MAX + 300)
+                .filter(k => !/\/planet$|\/styles\/|\/fonts\/|\/sprites\//.test(k.url)).map(k => c.delete(k)));
+            });
+          }).catch(() => {}));                                   // sin espacio: no pasa nada
+        } else if (hit) return hit;
+        return new Response(r.status === 204 ? null : cuerpo, { status: r.status, headers: h });
+      } catch (err) { if (hit) return hit; throw err; }
+    }));
     return;
   }
 

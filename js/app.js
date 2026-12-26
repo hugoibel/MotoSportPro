@@ -108,12 +108,39 @@ function _decirAlerta(txt) {
     speechSynthesis.speak(u);
   } catch (e) {}
 }
-function vigilarVelocidad(velKmh) {
-  if (!velAlertaActiva() || velLimite() <= 0) return;
-  const lim = velLimite();
+// Límite de la vía por la que voy (OpenStreetMap). Navegando lo da la ruta;
+// sin destino se pregunta cada 20 s con los últimos puntos del GPS.
+let _via = null, _viaT = 0, _viaPos = null, _viaOcupado = false;
+function viaPorLaQueVoy() {
+  if (typeof Nav !== 'undefined' && Nav.guiando) { if (Nav.via) _via = null; return Nav.via; }
+  const ahora = Date.now();
+  if (!_viaOcupado && ultimaPos && _ultVelKmh > 15 && puntosSesion.length > 6 && ahora - _viaT > 20000
+      && (!_viaPos || Geo.dist(_viaPos, ultimaPos) > 250)) {
+    _viaT = ahora; _viaPos = ultimaPos; _viaOcupado = true;
+    Ruta.viaActual(puntosSesion.slice(-8).map(p => [p[0], p[1]]))
+      .then(v => { _via = v; }).catch(() => { _via = null; }).then(() => { _viaOcupado = false; });
+  }
+  return _via;
+}
+function pintarVia() {
+  const v = viaPorLaQueVoy(), l = $('limite'), c = $('calle');
+  l.style.display = v && v.kmh ? 'flex' : 'none';
+  if (v && v.kmh) {
+    $('limite-num').textContent = Units.imperial ? Math.round(v.kmh * 0.621371 / 5) * 5 : v.kmh;
+    l.classList.toggle('redondo', !Units.imperial);
+  }
+  c.style.display = v && v.calle ? 'block' : 'none';
+  if (v && v.calle) c.textContent = v.calle;
+  return v;
+}
+
+function vigilarVelocidad(velKmh, via) {
+  // Con límite conocido se deja un margen de 8 km/h (5 mph), como los demás navegadores
+  const lim = via && via.kmh ? via.kmh + 8 : (velAlertaActiva() ? velLimite() : 0);
+  if (lim <= 0) { document.body.classList.remove('speeding'); return; }
   if (velKmh > lim) {
     document.body.classList.add('speeding');
-    if (Date.now() - _velUltAviso > 20000) {       // re-avisar como mucho cada 20 s
+    if (velAlertaActiva() && Date.now() - _velUltAviso > 20000) {       // re-avisar como mucho cada 20 s
       _velUltAviso = Date.now();
       _pitido();
       UI.vibrar([80, 60, 80]);
@@ -129,7 +156,7 @@ function iniciarGrabacion() {
   if (!('geolocation' in navigator)) { UI.toast(i18n.t('sin_gps'), 'err'); return; }
   UI.vibrar(30);
   grabando = true;
-  distancia = 0; velMax = 0; ultimaPos = null; nPuntos = 0; puntosSesion = [];
+  distancia = 0; velMax = 0; ultimaPos = null; _via = null; _viaT = 0; _viaPos = null; nPuntos = 0; puntosSesion = [];
   leanMax = 0; leanSuave = 0; _leanHead = null;
   segMov = 0; _ultVelKmh = 0; _ultFixT = 0;
   document.body.classList.remove('paused');
@@ -173,7 +200,10 @@ function iniciarGrabacion() {
 
 function onPosicion(pos) {
   setGps('●', 'ok');
-  const { latitude, longitude, speed, heading } = pos.coords;
+  const { latitude, longitude, speed, heading, accuracy } = pos.coords;
+  // Un punto con más de 100 m de error (arranque en frío, túnel) descoloca el
+  // mapa, la distancia y la guía: se descarta.
+  if (accuracy > 100) { setGps('±' + Math.round(accuracy) + 'm', ''); return; }
   const punto = [latitude, longitude];
   if (ultimaPos) distancia += distanciaMetros(ultimaPos, punto);
   ultimaPos = punto;
@@ -194,11 +224,11 @@ function onPosicion(pos) {
   const lv = $('lean-val');
   if (lv) lv.textContent = Math.round(leanSuave) + '°';
 
-  Mapa.addPoint(latitude, longitude, heading, velMs * 3.6);
-  vigilarVelocidad(velMs * 3.6);
-
-  // Guía giro a giro: actualizar banner y avisos de voz con cada posición
-  if (typeof Nav !== 'undefined' && Nav.guiando) Nav.actualizarGuia(latitude, longitude);
+  // Guía giro a giro: banner, voz y posición pegada a la carretera
+  const pegado = Nav.guiando
+    ? Nav.actualizarGuia(latitude, longitude, { vel: velMs, rumbo: velMs > 1.5 ? heading : null, prec: accuracy }) : null;
+  Mapa.addPoint(latitude, longitude, heading, velMs * 3.6, pegado);
+  vigilarVelocidad(velMs * 3.6, pintarVia());
 
   $('t-velocidad').textContent = Math.round(Units.speedToUser(velMs * 3.6));
   $('t-distancia').textContent = Units.distToUser(distancia / 1000).toFixed(2);
@@ -288,7 +318,7 @@ function revisarSesionPrevia() {
   const km = (s.dist || 0) / 1000;
   const dur = Math.max(1, Math.round(((s.ts || 0) - (s.ini || 0)) / 1000));
   const resumen = `${Units.distToUser(km).toFixed(2)} ${Units.distLabel()} · ${fmtTiempo(dur)}`;
-  UI.confirmar(`${i18n.t('rec_pregunta')}\n${resumen}`, 'primary').then(ok => {
+  return UI.confirmar(`${i18n.t('rec_pregunta')}\n${resumen}`, 'primary').then(ok => {
     limpiarSesion();
     if (!ok) return;
     const mov = (s.movSeg > 0 && s.movSeg <= dur) ? s.movSeg : dur;
@@ -318,6 +348,7 @@ function pararGrabacion() {
   document.body.classList.remove('driving');
   document.body.classList.remove('speeding');
   document.body.classList.remove('paused');
+  $('limite').style.display = $('calle').style.display = $('via-panel').style.display = 'none';
   salirPantallaCompleta();
   if (typeof Nav !== 'undefined') Nav.cancelar();
   Mapa.invalidate();
@@ -446,7 +477,9 @@ function abrirRutaDetalle(r) {
   // El mapa del detalle siempre usa Leaflet (ya está cargado en la app)
   if (!rmMap) {
     rmMap = L.map('rm-map', { zoomControl: false, attributionControl: false });
+    L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(rmMap);
   }
+  $('rm-map').classList.toggle('noche', Mapa.estiloActual() === 'oscuro');
   // Mismo estilo de mapa que el principal (y se actualiza si lo cambias en Ajustes)
   if (rmTilesUrl !== Mapa.tileUrl()) {
     if (rmTiles) rmMap.removeLayer(rmTiles);
@@ -457,6 +490,9 @@ function abrirRutaDetalle(r) {
   rmLine = rmIni = rmFin = null;
   const pts = r.puntos || [];
   if (pts.length) {
+    // Leaflet falla en silencio si se le añaden líneas antes de tener una vista:
+    // la primera salida que se abría salía sin recorrido.
+    rmMap.setView([pts[0][0], pts[0][1]], 13);
     // Si los puntos traen velocidad (rutas nuevas), el recorrido se colorea
     // por tramos: verde = lento → amarillo → rojo = rápido. Si no, naranja.
     const conVel = pts[0].length >= 3;
@@ -602,7 +638,7 @@ function initAjustesMapa() {
   // Chips de estilo del mapa (oscuro / día / clásico)
   const pintarEstilos = () => {
     document.querySelectorAll('#estilo-chips .chip').forEach(b =>
-      b.classList.toggle('on', b.dataset.estilo === Mapa.estiloActual()));
+      b.classList.toggle('on', b.dataset.estilo === Mapa.estiloElegido()));
   };
   document.querySelectorAll('#estilo-chips .chip').forEach(b => {
     b.addEventListener('click', () => { Mapa.setEstilo(b.dataset.estilo); pintarEstilos(); });
@@ -701,7 +737,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   // Si el móvil cerró la app a mitad de una salida, ofrecer recuperarla.
   // Y respaldar en los momentos críticos: al pasar a segundo plano es justo
   // cuando iOS/Android suelen matar la pestaña.
-  revisarSesionPrevia();
+  Promise.resolve(revisarSesionPrevia()).then(() => Nav.retomarViaje());
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') guardarSesion();
   });
@@ -709,6 +745,14 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   // Botón "Re-centrar" (aparece al arrastrar el mapa mientras conduces)
   $('btn-recentrar').addEventListener('click', () => Mapa.recentrar());
+  $('btn-brujula').addEventListener('click', () => Mapa.alternarNorte());
+  $('btn-ubicar').addEventListener('click', async () => {
+    const p = await Nav._posExacta();
+    if (!p) { UI.toast(i18n.t('permiso_gps'), 'err'); return; }
+    ultimaPos = p;
+    Mapa.marcarPosicion(p[0], p[1]);
+    Mapa.center(p[0], p[1], 16);
+  });
 
   // Ajustes (SOS + mapas sin conexión)
   SOS.init();
@@ -752,6 +796,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     Units.toggle();
     actualizarEtiquetas();
     Weather.refrescarUnidades();   // la temperatura cambia de °C a °F
+    if (Nav.destino && !Nav.guiando) Nav.calcular();
     actualizarVelUnidad();         // el límite de velocidad cambia de km/h a mph
     const activa = document.querySelector('.view.active');
     if (activa) cambiarVista(activa.id.replace('view-', ''));
@@ -778,6 +823,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   sel.addEventListener('change', e => {
     i18n.set(e.target.value);
     actualizarEtiquetas();
+    if (Nav.destino && !Nav.guiando) Nav.calcular();   // instrucciones en el idioma nuevo
     // re-renderiza la vista activa para traducir su contenido dinámico
     const activa = document.querySelector('.view.active');
     if (activa) cambiarVista(activa.id.replace('view-', ''));
@@ -791,7 +837,10 @@ window.addEventListener('DOMContentLoaded', async () => {
       pos => {
         ultimaPos = [pos.coords.latitude, pos.coords.longitude];   // para la búsqueda "cerca de mí" y el SOS
         Nav._guardarPos(ultimaPos);   // persistir: la proxima apertura ya tiene donde buscar
-        Mapa.center(pos.coords.latitude, pos.coords.longitude, 15);
+        if (grabando) return;         // ya arrancó: la cámara la lleva la conducción
+        Mapa.marcarPosicion(ultimaPos[0], ultimaPos[1]);
+        if (Mapa._revisarEstilo) Mapa._revisarEstilo();   // de día o de noche AQUÍ
+        if (!Nav.destino) Mapa.center(pos.coords.latitude, pos.coords.longitude, 15);
         Weather.cargar(pos.coords.latitude, pos.coords.longitude);
       },
       () => setGps('·', ''),

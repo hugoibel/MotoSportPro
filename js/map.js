@@ -15,20 +15,31 @@ const Mapa = {
   _lastHead: null,
 
   // --- Estilos de mapa elegibles (Ajustes → Mapa) ---
-  // CARTO es gratis y sin clave (con atribución); OSM es el clásico.
+  // Este mapa plano es solo el respaldo (y el del resumen de la salida); el
+  // principal es js/mapgl.js. CARTO se quitó en dic-2026: empezó a exigir clave
+  // y pintaba "API KEY REQUIRED" sobre todo el mapa.
   ESTILOS: {
-    oscuro:  { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', sub: 'abcd' },
-    dia:     { url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', sub: 'abcd' },
+    oscuro:  { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', sub: 'abc' },
+    dia:     { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', sub: 'abc' },
     clasico: { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', sub: 'abc' }
   },
-  estiloActual() {
+  // Lo que el usuario eligió ('auto' = claro de día, oscuro de noche)
+  estiloElegido() {
     const e = localStorage.getItem('msp_mapa_estilo');
-    return this.ESTILOS[e] ? e : 'oscuro';
+    return this.ESTILOS[e] ? e : 'auto';
+  },
+  estiloActual() {
+    const e = this.estiloElegido();
+    if (e !== 'auto') return e;
+    const p = this._lastPos || (typeof ultimaPos !== 'undefined' && ultimaPos);
+    if (p) return Geo.sol(p[0], p[1]) > -3 ? 'dia' : 'oscuro';
+    const h = new Date().getHours();
+    return h >= 7 && h < 19 ? 'dia' : 'oscuro';
   },
   tileUrl() { return this.ESTILOS[this.estiloActual()].url; },
   tileSub() { return this.ESTILOS[this.estiloActual()].sub; },
   setEstilo(id) {
-    if (!this.ESTILOS[id]) return;
+    if (id !== 'auto' && !this.ESTILOS[id]) return;
     localStorage.setItem('msp_mapa_estilo', id);
     if (this.motor === 'leaflet' && this._map && this._tiles) {
       this._map.removeLayer(this._tiles);
@@ -46,6 +57,12 @@ const Mapa = {
       if (this.usaGoogle()) {
         this.motor = 'google';
         this._cargarGoogle(() => { this._initGoogle(elId, centro); resolve(); });
+      } else if (typeof MapaGL !== 'undefined' && MapaGL.disponible()) {
+        // Mapa 3D que gira contigo: sustituye los métodos del mapa plano
+        this.motor = 'gl';
+        Object.assign(this, MapaGL, { init: this.init });
+        MapaGL.init.call(this, elId, centro);
+        resolve();
       } else {
         this.motor = 'leaflet';
         this._initLeaflet(elId, centro);
@@ -113,7 +130,7 @@ const Mapa = {
   // --- Tipo de marcador elegible (Ajustes → Mapa): emoji / flecha / moto ---
   marcadorTipo() {
     const t = localStorage.getItem('msp_marcador');
-    return ['auto', 'flecha', 'moto'].includes(t) ? t : 'auto';
+    return ['auto', 'flecha', 'moto'].includes(t) ? t : (this.motor === 'gl' ? 'flecha' : 'auto');
   },
   // Flecha navegador estilo Waze (gira 360° con el rumbo)
   _svgFlecha() {
@@ -251,6 +268,10 @@ const Mapa = {
   },
   // coords = [[lat, lng], ...]  (línea azul de la ruta planificada)
   // encuadrar=false al recalcular en marcha: no alejar el mapa mientras se conduce
+  // Mapa plano: solo se pinta la ruta elegida
+  dibujarRutas(rutas, sel, encuadrar) { this.dibujarRutaPlan(rutas[sel].coords, encuadrar); },
+  avanceRuta() {},
+  alternarNorte() {},
   dibujarRutaPlan(coords, encuadrar = true) {
     this.limpiarRutaPlan();
     if (this.motor === 'google') {
