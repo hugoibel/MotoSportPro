@@ -9,7 +9,7 @@ const I18N = {
     iniciar: '▶ Iniciar', parar: '■ Parar y guardar',
     mis_rutas: 'Mis rutas', rutas_vacio: 'Aún no has grabado ninguna ruta.',
     tienda_titulo: 'Tienda de piezas y equipo',
-    premium_titulo: 'MotoSportPro Premium',
+    premium_titulo: 'KinRoar Premium',
     premium_precio: 'al mes', premium_cta: 'Hazte Premium',
     premium_activo: '✅ Eres Premium. ¡Gracias por apoyar la app!',
     premium_f1: 'Rutas curvas inteligentes (las mejores carreteras)',
@@ -34,7 +34,7 @@ const I18N = {
     iniciar: '▶ Start', parar: '■ Stop & save',
     mis_rutas: 'My routes', rutas_vacio: 'You haven\'t recorded any route yet.',
     tienda_titulo: 'Parts & gear shop',
-    premium_titulo: 'MotoSportPro Premium',
+    premium_titulo: 'KinRoar Premium',
     premium_precio: 'per month', premium_cta: 'Go Premium',
     premium_activo: '✅ You are Premium. Thanks for supporting the app!',
     premium_f1: 'Smart curvy routes (the best roads)',
@@ -59,7 +59,7 @@ const I18N = {
     iniciar: '▶ Start', parar: '■ Stopp & speichern',
     mis_rutas: 'Meine Routen', rutas_vacio: 'Du hast noch keine Route aufgezeichnet.',
     tienda_titulo: 'Teile & Ausrüstung',
-    premium_titulo: 'MotoSportPro Premium',
+    premium_titulo: 'KinRoar Premium',
     premium_precio: 'pro Monat', premium_cta: 'Premium holen',
     premium_activo: '✅ Du bist Premium. Danke für die Unterstützung!',
     premium_f1: 'Intelligente Kurvenrouten (die besten Straßen)',
@@ -84,7 +84,7 @@ const I18N = {
     iniciar: '▶ Démarrer', parar: '■ Arrêter et enregistrer',
     mis_rutas: 'Mes trajets', rutas_vacio: 'Vous n\'avez encore enregistré aucun trajet.',
     tienda_titulo: 'Pièces et équipement',
-    premium_titulo: 'MotoSportPro Premium',
+    premium_titulo: 'KinRoar Premium',
     premium_precio: 'par mois', premium_cta: 'Passer Premium',
     premium_activo: '✅ Vous êtes Premium. Merci de soutenir l\'app !',
     premium_f1: 'Itinéraires sinueux intelligents (les meilleures routes)',
@@ -109,7 +109,7 @@ const I18N = {
     iniciar: '▶ Avvia', parar: '■ Ferma e salva',
     mis_rutas: 'I miei percorsi', rutas_vacio: 'Non hai ancora registrato nessun percorso.',
     tienda_titulo: 'Ricambi ed equipaggiamento',
-    premium_titulo: 'MotoSportPro Premium',
+    premium_titulo: 'KinRoar Premium',
     premium_precio: 'al mese', premium_cta: 'Passa a Premium',
     premium_activo: '✅ Sei Premium. Grazie per il supporto!',
     premium_f1: 'Percorsi tortuosi intelligenti (le strade migliori)',
@@ -576,7 +576,7 @@ Object.assign(I18N.it, {
 
 // --- Guía de instalación como app (PWA) v0.20 ---
 Object.assign(I18N.es, {
-  install_titulo: 'Instala MotoSportPro',
+  install_titulo: 'Instala KinRoar',
   install_ios_toca: 'Toca',
   install_ios_luego: 'y elige «Añadir a pantalla de inicio»',
   install_android_sub: 'Añádela a tu móvil: pantalla completa y acceso directo.',
@@ -584,7 +584,7 @@ Object.assign(I18N.es, {
   install_cerrar: 'Cerrar'
 });
 Object.assign(I18N.en, {
-  install_titulo: 'Install MotoSportPro',
+  install_titulo: 'Install KinRoar',
   install_ios_toca: 'Tap',
   install_ios_luego: 'then choose “Add to Home Screen”',
   install_android_sub: 'Add it to your phone: full screen and quick access.',
@@ -592,7 +592,7 @@ Object.assign(I18N.en, {
   install_cerrar: 'Close'
 });
 Object.assign(I18N.de, {
-  install_titulo: 'MotoSportPro installieren',
+  install_titulo: 'KinRoar installieren',
   install_ios_toca: 'Tippe auf',
   install_ios_luego: 'und dann „Zum Home-Bildschirm“',
   install_android_sub: 'Aufs Handy laden: Vollbild und schneller Zugriff.',
@@ -600,7 +600,7 @@ Object.assign(I18N.de, {
   install_cerrar: 'Schließen'
 });
 Object.assign(I18N.fr, {
-  install_titulo: 'Installer MotoSportPro',
+  install_titulo: 'Installer KinRoar',
   install_ios_toca: 'Touchez',
   install_ios_luego: 'puis « Sur l’écran d’accueil »',
   install_android_sub: 'Ajoutez-la à votre téléphone : plein écran et accès rapide.',
@@ -608,7 +608,7 @@ Object.assign(I18N.fr, {
   install_cerrar: 'Fermer'
 });
 Object.assign(I18N.it, {
-  install_titulo: 'Installa MotoSportPro',
+  install_titulo: 'Installa KinRoar',
   install_ios_toca: 'Tocca',
   install_ios_luego: 'e scegli “Aggiungi a Home”',
   install_android_sub: 'Aggiungila al telefono: schermo intero e accesso rapido.',

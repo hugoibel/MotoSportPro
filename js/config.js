@@ -1,5 +1,5 @@
 // ============================================================
-//  CONFIGURACIÓN DE MOTOSPORTPRO
+//  CONFIGURACIÓN DE KINROAR
 //  Aquí pones tus claves y datos de cuenta para activar el dinero.
 //  Mientras estén vacíos, la app funciona en modo "demo".
 // ============================================================

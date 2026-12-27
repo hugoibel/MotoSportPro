@@ -1,4 +1,4 @@
-"""Genera el emblema y los iconos de MotoSportPro.
+"""Genera el emblema y los iconos de KinRoar.
 Diseño: deportiva vista de frente, con los faros encendidos, dentro del arco de
 un cuentavueltas que llega a la zona roja. En la pantalla de entrada
 (index.html, bloque #intro) la acompaña una custom clásica.

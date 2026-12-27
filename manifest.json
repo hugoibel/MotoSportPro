@@ -1,6 +1,6 @@
 {
-  "name": "MotoSportPro",
-  "short_name": "MotoSport",
+  "name": "KinRoar",
+  "short_name": "KinRoar",
   "description": "Your motorcycle copilot: turn-by-turn GPS, twisty routes, ride telemetry, weather, gas stations and crash SOS.",
   "start_url": "./index.html",
   "scope": "./",

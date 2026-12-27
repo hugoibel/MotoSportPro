@@ -1,4 +1,4 @@
-// install.js — Guía para instalar MotoSportPro como app (PWA)
+// install.js — Guía para instalar KinRoar como app (PWA)
 // iOS/Safari: instalación manual (Compartir → Añadir a inicio); no hay prompt automático.
 // Android/Chrome/Edge: usa el evento beforeinstallprompt → botón "Instalar" nativo.
 const Install = {

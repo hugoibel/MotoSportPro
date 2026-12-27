@@ -1,4 +1,4 @@
-# MotoSportPro 🏍️
+# KinRoar 🏍️
 
 App (PWA) para motoristas, pensada para **monetizar**. Funciona en **PC** y **móvil**
 (se instala como app nativa) y en **5 idiomas** (es, en, de, fr, it).

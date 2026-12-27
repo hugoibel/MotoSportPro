@@ -1,4 +1,4 @@
-// ===== MotoSportPro — lógica principal =====
+// ===== KinRoar — lógica principal =====
 
 let grabando = false;
 let watchId = null;
@@ -595,9 +595,9 @@ function exportarGPX(r) {
     return `      <trkpt lat="${p[0]}" lon="${p[1]}">${t}</trkpt>`;
   }).join('\n');
   const gpx = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="MotoSportPro" xmlns="http://www.topografix.com/GPX/1/1">
+<gpx version="1.1" creator="KinRoar" xmlns="http://www.topografix.com/GPX/1/1">
   <trk>
-    <name>MotoSportPro ${fecha}</name>
+    <name>KinRoar ${fecha}</name>
     <trkseg>
 ${pts}
     </trkseg>
@@ -606,7 +606,7 @@ ${pts}
   const blob = new Blob([gpx], { type: 'application/gpx+xml' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `motosportpro-${new Date(r.fecha).toISOString().slice(0, 10)}.gpx`;
+  a.download = `kinroar-${new Date(r.fecha).toISOString().slice(0, 10)}.gpx`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   UI.toast(i18n.t('gpx_ok'), 'ok');
@@ -618,7 +618,7 @@ async function compartirRuta(r) {
   if (!r) return;
   const fecha = new Date(r.fecha).toLocaleDateString(i18n.lang, { day: '2-digit', month: 'short', year: 'numeric' });
   const u = Units.speedLabel();
-  const txt = `🏍️ MotoSportPro · ${fecha}\n`
+  const txt = `🏍️ KinRoar · ${fecha}\n`
     + `📏 ${Units.distToUser(r.distanciaKm).toFixed(1)} ${Units.distLabel()} · ⏱ ${fmtTiempo(r.duracionSeg)}\n`
     + `🚀 ${i18n.t('max')} ${Math.round(Units.speedToUser(r.velMax))} ${u} · ${i18n.t('media')} ${Math.round(Units.speedToUser(r.velMedia))} ${u}`
     + (r.leanMax > 0 ? ` · 🏍️ ${r.leanMax}°` : '')

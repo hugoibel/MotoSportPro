@@ -1,6 +1,7 @@
 // Almacenamiento local de rutas (localStorage).
 // Cada ruta: { id, fecha, distanciaKm, duracionSeg, velMax, velMedia, puntos: [[lat,lng], ...] }
 
+// Nombre antiguo de la app: NO cambiar esta clave o se perderían las rutas guardadas
 const STORAGE_KEY = 'motosportpro_rutas';
 
 const Storage = {

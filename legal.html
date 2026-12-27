@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0e14" />
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
-  <title>MotoSportPro — Privacy &amp; commissions</title>
+  <title>KinRoar — Privacy &amp; commissions</title>
   <style>
     body { margin: 0; background: #090b11; color: #e9edf4; font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     main { max-width: 680px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 20px 48px; }
@@ -34,7 +34,7 @@ const T = {
    [
     "Comisiones",
     [
-     "MotoSportPro enlaza a tiendas como RevZilla, eBay y Amazon. Si compras después de pulsar uno de esos enlaces, podemos ganar una comisión. Tú no pagas más por ello.",
+     "KinRoar enlaza a tiendas como RevZilla, eBay y Amazon. Si compras después de pulsar uno de esos enlaces, podemos ganar una comisión. Tú no pagas más por ello.",
      "Los consejos los escribimos nosotros. Ninguna tienda paga por aparecer ni decide lo que decimos. No vendemos nada: la compra, el envío y las devoluciones los lleva cada tienda."
     ]
    ],
@@ -80,7 +80,7 @@ const T = {
    [
     "Commissions",
     [
-     "MotoSportPro links to stores such as RevZilla, eBay and Amazon. If you buy after tapping one of those links, we may earn a commission. You do not pay more because of it.",
+     "KinRoar links to stores such as RevZilla, eBay and Amazon. If you buy after tapping one of those links, we may earn a commission. You do not pay more because of it.",
      "We write the tips ourselves. No store pays to be listed or decides what we say. We do not sell anything: purchase, shipping and returns are handled by each store."
     ]
    ],
@@ -126,7 +126,7 @@ const T = {
    [
     "Provisionen",
     [
-     "MotoSportPro verlinkt auf Shops wie RevZilla, eBay und Amazon. Wenn du nach dem Antippen eines solchen Links etwas kaufst, erhalten wir eventuell eine Provision. Du zahlst dadurch nicht mehr.",
+     "KinRoar verlinkt auf Shops wie RevZilla, eBay und Amazon. Wenn du nach dem Antippen eines solchen Links etwas kaufst, erhalten wir eventuell eine Provision. Du zahlst dadurch nicht mehr.",
      "Die Tipps schreiben wir selbst. Kein Shop bezahlt für einen Platz oder bestimmt, was wir sagen. Wir verkaufen nichts: Kauf, Versand und Rückgabe regelt der jeweilige Shop."
     ]
    ],
@@ -172,7 +172,7 @@ const T = {
    [
     "Commissions",
     [
-     "MotoSportPro renvoie vers des boutiques comme RevZilla, eBay et Amazon. Si vous achetez après avoir touché l’un de ces liens, nous pouvons toucher une commission. Vous ne payez pas plus cher.",
+     "KinRoar renvoie vers des boutiques comme RevZilla, eBay et Amazon. Si vous achetez après avoir touché l’un de ces liens, nous pouvons toucher une commission. Vous ne payez pas plus cher.",
      "Nous rédigeons nous-mêmes les conseils. Aucune boutique ne paie pour apparaître ni ne décide de ce que nous disons. Nous ne vendons rien : l’achat, la livraison et les retours dépendent de chaque boutique."
     ]
    ],
@@ -218,7 +218,7 @@ const T = {
    [
     "Commissioni",
     [
-     "MotoSportPro rimanda a negozi come RevZilla, eBay e Amazon. Se acquisti dopo aver toccato uno di questi link, potremmo ricevere una commissione. Tu non paghi di più.",
+     "KinRoar rimanda a negozi come RevZilla, eBay e Amazon. Se acquisti dopo aver toccato uno di questi link, potremmo ricevere una commissione. Tu non paghi di più.",
      "I consigli li scriviamo noi. Nessun negozio paga per comparire né decide cosa diciamo. Non vendiamo nulla: acquisto, spedizione e resi sono gestiti da ciascun negozio."
     ]
    ],
@@ -281,7 +281,7 @@ const FOTOS = [
 const enlace = (href, txt) => { const a = document.createElement('a'); a.href = href; a.textContent = txt; return a; };
 function pinta(l) {
   const d = T[l], c = document.getElementById('texto');
-  document.documentElement.lang = l; document.title = 'MotoSportPro — ' + d.t;
+  document.documentElement.lang = l; document.title = 'KinRoar — ' + d.t;
   document.getElementById('volver').textContent = d.v;
   c.textContent = '';
   const el = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; c.appendChild(e); return e; };

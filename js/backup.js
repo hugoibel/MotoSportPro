@@ -8,7 +8,7 @@
 const Backup = {
   exportar() {
     const data = {
-      app: 'MotoSportPro',
+      app: 'KinRoar',
       version: 1,
       fecha: new Date().toISOString(),
       tienda: Store.fotosGet(),                 // { nombreProducto: dataURL }
@@ -21,7 +21,7 @@ const Backup = {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'motosportpro-fotos.json';
+    a.download = 'kinroar-fotos.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
