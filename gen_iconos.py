@@ -88,6 +88,16 @@ def cuentavueltas(r):
 <path class="in-arco" d="{d}" pathLength="100" fill="none" stroke="url(#gArco)" stroke-width="14" stroke-linecap="round"/>"""
 
 
+def escudo():
+    """Emblema de KinRoar: la K con las ondas del rugido, en un escudo."""
+    return """<path d="M0-98L84-66V14Q80 66 0 98Q-80 66-84 14V-66Z" fill="#111622" stroke="url(#gEscudo)" stroke-width="10" stroke-linejoin="round"/>
+<g transform="translate(-8 0) skewX(-10)" fill="#fff"><path d="M-46-46H-24V46H-46Z"/><path d="M-18 0L16-46H42L8 0L42 46H16Z"/></g>
+<path d="M33-22A46 46 0 0 1 33 22M49-30A64 64 0 0 1 49 30" fill="none" stroke="url(#gEscudo)" stroke-width="8" stroke-linecap="round"/>"""
+
+
+G_ESCUDO = '<linearGradient id="gEscudo" x1="-84" y1="0" x2="84" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a45"/><stop offset="1" stop-color="#ff3224"/></linearGradient>'
+
+
 def emblema():
     """Emblema del icono: la deportiva sola, que se lee bien en pequeño."""
     return DEFS + cuentavueltas(205) + deportiva()
@@ -98,7 +108,8 @@ def entrada():
     return f"""{DEFS}
 {cuentavueltas(248)}
 <g class="in-izq" transform="translate(-116 34) scale(.76)">{custom()}</g>
-<g class="in-der" transform="translate(118 34) scale(.76)">{deportiva()}</g>"""
+<g class="in-der" transform="translate(118 34) scale(.76)">{deportiva()}</g>
+<g transform="translate(0 -250) scale(.46)"><g class="in-escudo"><defs>{G_ESCUDO}</defs>{escudo()}</g></g>"""
 
 
 def icono(escala, redondo=0):
@@ -116,6 +127,9 @@ if __name__ == "__main__":
         sys.exit()
     import cairosvg
     aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
+    with open(os.path.join(aqui, "emblema.svg"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -106 208 212"><defs>{G_ESCUDO}</defs>{escudo()}</svg>\n')
+    print("icons/emblema.svg")
     for nombre, px, esc, red in [
         ("icon-192.png", 192, 1.06, 112), ("icon-512.png", 512, 1.06, 112),
         ("maskable-192.png", 192, 0.86, 0), ("maskable-512.png", 512, 0.86, 0),
