@@ -11,7 +11,8 @@ const GMapa = {
   CASA: ['street_address', 'premise', 'subpremise'],
   _yo: null, _sesion: null, _turno: 0, _dest: null,
 
-  clave() { try { return localStorage.getItem(this.CLAVE) || ''; } catch (e) { return ''; } },
+  // En la app de las tiendas la clave viene dentro (js/clave.js, no se sube)
+  clave() { if (this.claveApp) return this.claveApp; try { return localStorage.getItem(this.CLAVE) || ''; } catch (e) { return ''; } },
   guardarClave(k) { localStorage.setItem(this.CLAVE, k.trim()); },
   borrarClave() { localStorage.removeItem(this.CLAVE); },
   // Las claves de Google empiezan por AIza y tienen 39 caracteres
@@ -79,12 +80,12 @@ const GMapa = {
     this.anularBusqueda();
     const place = pred.toPlace();
     this._sesion = null;                       // la sesión termina al elegir
-    await place.fetchFields({ fields: ['location', 'formattedAddress', 'viewport', 'types'] });
+    await place.fetchFields({ fields: ['id', 'location', 'formattedAddress', 'viewport', 'types'] });
     const tipos = place.types || [];
     // Sin número ni negocio (una calle, una ciudad…) el punto es solo aproximado
     const zona = tipos.some(t => ['route', 'locality', 'political', 'postal_code', 'intersection', 'plus_code'].includes(t));
     const exacta = tipos.some(t => this.CASA.includes(t)) || (!zona && tipos.includes('establishment'));
-    const d = { lat: place.location.lat(), lng: place.location.lng(), direccion: place.formattedAddress || '', exacta };
+    const d = { lat: place.location.lat(), lng: place.location.lng(), direccion: place.formattedAddress || '', exacta, placeId: exacta ? place.id : '' };
     this._ponerPin(d);
     if (exacta || !place.viewport) { this._map.setCenter(d); this._map.setZoom(20); }
     else this._map.fitBounds(place.viewport);
@@ -97,7 +98,7 @@ const GMapa = {
       this._pin = new google.maps.Marker({ map: this._map, draggable: true, zIndex: 2 });
       this._pin.addListener('dragend', () => {
         const p = this._pin.getPosition();
-        Object.assign(this._dest, { lat: p.lat(), lng: p.lng(), movido: true });
+        Object.assign(this._dest, { lat: p.lat(), lng: p.lng(), movido: true, placeId: '' });
         if (this.alMover) this.alMover(this._dest);
       });
     }

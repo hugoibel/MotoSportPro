@@ -51,6 +51,7 @@
   <div id="mapa"></div>
   <div id="arriba" hidden>
     <div id="caja" class="flota">
+      <button id="volver" class="ico" type="button" data-al="volver" hidden>←</button>
       <img src="icons/emblema.svg" alt="KinRoar" />
       <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" data-ph="buscar" />
       <button id="limpiar" class="ico" type="button" data-al="borrar" hidden>✕</button>
@@ -68,6 +69,7 @@
     <h2 id="dir"></h2>
     <p id="nota" class="mut"></p>
     <a id="ir" class="btn" target="_blank" rel="noopener" data-t="ir"></a>
+    <button id="irapp" class="btn" type="button" data-t="irapp" hidden></button>
   </section>
   <div id="puerta">
     <form id="f" novalidate>
@@ -88,13 +90,19 @@
       en: { titulo: 'Google map test', intro: 'Paste your Google key once. It stays on this phone only.', clave: 'Google Maps key', abrir: 'Open the map',
         mala: 'That does not look like a Google key. It starts with AIza and has 39 characters.', rechazada: 'Google rejected the key. Check billing, the two enabled APIs and the allowed website.', red: 'Google Maps could not load. Check your connection.',
         buscar: 'Search an address', borrar: 'Clear', capa: 'Satellite view', yo: 'My location', olvidar: 'Change key', nada: 'No results', fallo: 'Search failed. Is "Places API (New)" enabled?',
-        exacta: 'Exact address', aprox: 'Approximate', movido: 'Point moved by you', nota: 'Not on the door? Hold the pin and drag it.', ir: 'Navigate with Google Maps', gps: 'Location is off. Allow it in your phone settings.' },
+        exacta: 'Exact address', aprox: 'Approximate', movido: 'Point moved by you', nota: 'Not on the door? Hold the pin and drag it.', ir: 'Navigate with Google Maps', gps: 'Location is off. Allow it in your phone settings.', volver: 'Back', irapp: 'Start navigation', calcula: 'Calculating route…' },
       es: { titulo: 'Prueba del mapa de Google', intro: 'Pega tu clave de Google una vez. Se queda solo en este teléfono.', clave: 'Clave de Google Maps', abrir: 'Abrir el mapa',
         mala: 'No parece una clave de Google. Empieza por AIza y tiene 39 caracteres.', rechazada: 'Google rechazó la clave. Revisa la facturación, las dos API activadas y la web permitida.', red: 'No se pudo cargar Google Maps. Revisa tu conexión.',
         buscar: 'Busca una dirección', borrar: 'Borrar', capa: 'Vista satélite', yo: 'Mi posición', olvidar: 'Cambiar clave', nada: 'Sin resultados', fallo: 'Falló la búsqueda. ¿Está activada «Places API (New)»?',
-        exacta: 'Dirección exacta', aprox: 'Aproximada', movido: 'Punto movido por ti', nota: '¿No está en la puerta? Mantén el pin y arrástralo.', ir: 'Navegar con Google Maps', gps: 'La ubicación está apagada. Permítela en los ajustes del teléfono.' }
+        exacta: 'Dirección exacta', aprox: 'Aproximada', movido: 'Punto movido por ti', nota: '¿No está en la puerta? Mantén el pin y arrástralo.', ir: 'Navegar con Google Maps', gps: 'La ubicación está apagada. Permítela en los ajustes del teléfono.', volver: 'Volver', irapp: 'Iniciar navegación', calcula: 'Calculando la ruta…' },
+      de: {"titulo": "Google-Kartentest", "intro": "Füge deinen Google-Schlüssel einmal ein. Er bleibt nur auf diesem Telefon.", "clave": "Google-Maps-Schlüssel", "abrir": "Karte öffnen", "mala": "Das sieht nicht nach einem Google-Schlüssel aus. Er beginnt mit AIza und hat 39 Zeichen.", "rechazada": "Google hat den Schlüssel abgelehnt.", "red": "Google Maps konnte nicht geladen werden. Prüfe deine Verbindung.", "buscar": "Adresse suchen", "borrar": "Löschen", "volver": "Zurück", "capa": "Satellitenansicht", "yo": "Mein Standort", "olvidar": "Schlüssel ändern", "nada": "Keine Ergebnisse", "fallo": "Suche fehlgeschlagen. Versuche es erneut.", "exacta": "Genaue Adresse", "aprox": "Ungefähr", "movido": "Punkt von dir verschoben", "nota": "Nicht an der Tür? Halte den Pin und ziehe ihn.", "ir": "Mit Google Maps navigieren", "irapp": "Navigation starten", "calcula": "Route wird berechnet…", "gps": "Standort ist aus. Erlaube ihn in den Telefoneinstellungen."},
+      fr: {"titulo": "Test de la carte Google", "intro": "Collez votre clé Google une fois. Elle reste sur ce téléphone.", "clave": "Clé Google Maps", "abrir": "Ouvrir la carte", "mala": "Cela ne ressemble pas à une clé Google. Elle commence par AIza et compte 39 caractères.", "rechazada": "Google a refusé la clé.", "red": "Impossible de charger Google Maps. Vérifiez votre connexion.", "buscar": "Rechercher une adresse", "borrar": "Effacer", "volver": "Retour", "capa": "Vue satellite", "yo": "Ma position", "olvidar": "Changer de clé", "nada": "Aucun résultat", "fallo": "La recherche a échoué. Réessayez.", "exacta": "Adresse exacte", "aprox": "Approximative", "movido": "Point déplacé par vous", "nota": "Pas devant la porte ? Maintenez l'épingle et déplacez-la.", "ir": "Naviguer avec Google Maps", "irapp": "Démarrer la navigation", "calcula": "Calcul de l'itinéraire…", "gps": "La localisation est désactivée. Autorisez-la dans les réglages du téléphone."},
+      it: {"titulo": "Prova della mappa Google", "intro": "Incolla la tua chiave Google una volta. Resta solo su questo telefono.", "clave": "Chiave Google Maps", "abrir": "Apri la mappa", "mala": "Non sembra una chiave Google. Inizia con AIza e ha 39 caratteri.", "rechazada": "Google ha rifiutato la chiave.", "red": "Impossibile caricare Google Maps. Controlla la connessione.", "buscar": "Cerca un indirizzo", "borrar": "Cancella", "volver": "Indietro", "capa": "Vista satellite", "yo": "La mia posizione", "olvidar": "Cambia chiave", "nada": "Nessun risultato", "fallo": "Ricerca non riuscita. Riprova.", "exacta": "Indirizzo esatto", "aprox": "Approssimativo", "movido": "Punto spostato da te", "nota": "Non è alla porta? Tieni premuto il pin e trascinalo.", "ir": "Naviga con Google Maps", "irapp": "Avvia navigazione", "calcula": "Calcolo del percorso…", "gps": "La posizione è disattivata. Consentila nelle impostazioni del telefono."}
     };
-    const lang = (navigator.language || 'en').startsWith('es') ? 'es' : 'en', t = T[lang];
+    // ?app=1: dentro de la app de las tiendas (la abre js/nativa.js en un marco)
+    const pr = new URLSearchParams(location.search), app = pr.get('app') === '1' && parent !== window;
+    const pide = (pr.get('lang') || navigator.language || 'en').slice(0, 2), lang = T[pide] ? pide : 'en', t = T[lang];
+    const aApp = d => parent.postMessage(d, location.origin);
     const $ = id => document.getElementById(id), ver = (id, si) => { $(id).hidden = !si; };
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
@@ -102,7 +110,10 @@
     $('q').placeholder = t.buscar; $('q').setAttribute('aria-label', t.buscar);
 
     const puerta = msg => { ver('puerta', true); ver('arriba', false); ver('lados', false); ver('ficha', false); $('error').textContent = msg || ''; };
-    GMapa.alFallarClave = () => { GMapa.borrarClave(); puerta(t.rechazada); };
+    GMapa.alFallarClave = () => {
+      if (app) { ver('puerta', false); ver('arriba', true); return aviso(t.red); }   // el usuario no puede arreglar la clave
+      GMapa.borrarClave(); puerta(t.rechazada);
+    };
 
     async function abrir() {
       try {
@@ -112,7 +123,7 @@
         ver('puerta', false); ver('arriba', true); ver('lados', true);
         if (navigator.geolocation) navigator.geolocation.watchPosition(
           p => GMapa.posicion(p.coords.latitude, p.coords.longitude, p.coords.accuracy), () => {}, { enableHighAccuracy: true });
-      } catch (e) { if (e.message !== 'clave') puerta(t.red); }
+      } catch (e) { if (e.message === 'clave') return; if (app) { ver('arriba', true); aviso(t.red); } else puerta(t.red); }
     }
     $('f').onsubmit = e => {
       e.preventDefault();
@@ -157,7 +168,21 @@
     $('capa').onclick = () => { const si = $('capa').getAttribute('aria-pressed') !== 'true'; $('capa').setAttribute('aria-pressed', si); $('capa').textContent = si ? '🛰️' : '🗺️'; GMapa.satelite(si); };
     $('yo').onclick = () => { if (GMapa._yo) GMapa.irAMi(); else aviso(t.gps); };
     $('olvidar').onclick = () => { GMapa.borrarClave(); location.reload(); };
-    if (GMapa.clave()) abrir();
+    if (app) {
+      GMapa.claveApp = parent.KR_GKEY;
+      ver('puerta', false); ver('arriba', true); ver('volver', true); ver('olvidar', false); ver('ir', false); ver('irapp', true);
+      $('volver').onclick = () => aApp({ kr: 'cerrar' });
+      $('irapp').onclick = () => {
+        const d = GMapa._dest; if (!d) return;
+        $('irapp').disabled = true; $('irapp').textContent = t.calcula;
+        aApp({ kr: 'navegar', lat: d.lat, lng: d.lng, titulo: d.direccion, placeId: d.placeId, satelite: $('capa').getAttribute('aria-pressed') === 'true' });
+      };
+      addEventListener('message', e => {
+        if (e.origin !== location.origin || e.source !== parent || !e.data || e.data.kr !== 'error') return;
+        $('irapp').disabled = false; $('irapp').textContent = t.irapp; $('nota').textContent = e.data.msg;
+      });
+      if (GMapa.claveApp) abrir(); else aviso(t.red);
+    } else if (GMapa.clave()) abrir();
   })();
   </script>
 </body>

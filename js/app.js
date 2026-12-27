@@ -852,7 +852,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     );
   }
 
-  if ('serviceWorker' in navigator) {
+  Nativa.init();
+  // En la app de las tiendas los archivos ya van dentro: sin Service Worker
+  if ('serviceWorker' in navigator && !Nativa.es()) {
     navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW:', e));
   }
 

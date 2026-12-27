@@ -6,7 +6,8 @@ const Install = {
   DIAS_SILENCIO: 14, // tras cerrar el aviso, no volver a molestar en 14 días
 
   yaInstalada() {
-    return window.matchMedia('(display-mode: standalone)').matches
+    return (typeof Nativa !== 'undefined' && Nativa.es())     // app de las tiendas
+        || window.matchMedia('(display-mode: standalone)').matches
         || window.navigator.standalone === true;
   },
 

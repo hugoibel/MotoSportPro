@@ -1,0 +1,7 @@
+{
+  "appId": "com.kinroar.app",
+  "appName": "KinRoar",
+  "webDir": "www",
+  "backgroundColor": "#090b11",
+  "server": { "hostname": "app.kinroar.local", "androidScheme": "https" }
+}
