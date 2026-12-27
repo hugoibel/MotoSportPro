@@ -15,7 +15,8 @@
     html,body { height:100%; background:var(--bg); color:var(--txt); font:16px/1.45 Inter,system-ui,sans-serif; overscroll-behavior:none }
     button,input,a { font:inherit; color:inherit }
     :focus-visible { outline:3px solid #fff; outline-offset:2px }
-    #mapa { position:fixed; inset:0 }
+    /* !important: Google pone position:relative en la caja y la dejaba con altura 0 */
+    #mapa { position:fixed !important; inset:0; width:100%; height:100% }
     .flota { box-shadow:0 6px 22px rgba(0,0,0,.5); background:var(--sup); border:1px solid rgba(255,255,255,.12) }
     #arriba { position:fixed; z-index:2; top:calc(12px + env(safe-area-inset-top)); left:12px; right:12px; max-width:560px; margin:auto }
     #caja { display:flex; align-items:center; gap:8px; border-radius:16px; padding:0 6px 0 14px }
