@@ -461,14 +461,22 @@ body.driving .nav-guide {
 }
 .premium-crown { font-size: 3.2rem; filter: drop-shadow(0 0 16px rgba(255, 138, 58, 0.6)); }
 .premium-hero h2 { margin: 10px 0; }
-.premium-precio { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
-.premium-precio span {
-  font-family: var(--font-sport);
-  font-size: 3.2rem; font-weight: 700;
-  color: var(--accent);
-  text-shadow: 0 0 20px rgba(255, 92, 42, 0.4);
+.planes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 18px; }
+.plan {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 124px; padding: 18px 8px 14px; border-radius: 16px; cursor: pointer;
+  background: var(--surface); color: inherit; font: inherit; border: 2px solid rgba(255, 255, 255, 0.1);
 }
-.premium-precio small { color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: 0.72rem; }
+.plan[aria-pressed="true"] { border-color: var(--accent); background: linear-gradient(180deg, #2a1c14, #171b27); }
+.plan:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.plan-precio { font-family: var(--font-sport); font-size: 2.1rem; font-weight: 700; line-height: 1.1; }
+.plan[aria-pressed="true"] .plan-precio { color: var(--accent-2); }
+.plan small { color: var(--muted); font-size: 0.8rem; text-align: center; }
+.plan em {
+  position: absolute; top: -12px; padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+  background: var(--accent-2); color: #14100c; font-style: normal; font-weight: 700; font-size: 0.75rem;
+}
+.sos-gratis { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0 8px 18px; }
 .premium-feats { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
 .premium-feats li {
   background: linear-gradient(180deg, var(--surface), #11151f);

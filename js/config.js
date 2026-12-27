@@ -27,11 +27,14 @@ const CONFIG = {
   AMAZON_DOMINIO: 'amazon.com',
 
   // --- MEMBRESÍA PREMIUM ---
-  PRECIO_PREMIUM_MENSUAL: 2.99,
+  // El SOS y la detección de caídas son gratis para todos: no van en Premium.
+  PRECIO_PREMIUM_MENSUAL: 4.99,
+  PRECIO_PREMIUM_ANUAL: 39.99,
   MONEDA: 'USD',
-  // Enlace de pago de Stripe (Payment Link) o tu pasarela.
-  // Vacío = botón en modo demo (activa Premium localmente para probar).
-  STRIPE_PAYMENT_LINK: '',
+  // Enlaces de pago de Stripe (Payment Link), uno por plan.
+  // Los dos vacíos = botón en modo demo (activa Premium localmente para probar).
+  STRIPE_LINK_MENSUAL: '',
+  STRIPE_LINK_ANUAL: '',
 
   // --- COMBUSTIBLE / GASOLINA ---
   PAIS: 'US',                          // para precio en vivo por país

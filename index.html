@@ -411,18 +411,28 @@
       <div class="premium-hero">
         <div class="premium-crown">👑</div>
         <h2 data-i18n="premium_titulo">KinRoar Premium</h2>
-        <div class="premium-precio">
-          <span id="premium-precio-num">$2.99</span>
+      </div>
+      <div id="premium-planes" class="planes" role="group" aria-label="Premium">
+        <button type="button" class="plan" data-plan="anual" aria-pressed="true">
+          <b data-i18n="plan_anual">Yearly</b>
+          <span class="plan-precio" id="plan-anual-precio">$39.99</span>
+          <small id="plan-anual-nota"></small>
+          <em id="plan-ahorro"></em>
+        </button>
+        <button type="button" class="plan" data-plan="mensual" aria-pressed="false">
+          <b data-i18n="plan_mensual">Monthly</b>
+          <span class="plan-precio" id="plan-mensual-precio">$4.99</span>
           <small data-i18n="premium_precio">per month</small>
-        </div>
+        </button>
       </div>
       <ul class="premium-feats">
         <li data-i18n="premium_f1">Smart curvy routes (the best roads)</li>
         <li data-i18n="premium_f2">Offline maps for long trips</li>
-        <li data-i18n="premium_f3">Crash detection with automatic SOS</li>
+        <li data-i18n="premium_f3">Track Mode with lap times</li>
         <li data-i18n="premium_f4">Advanced stats and lean angle</li>
         <li data-i18n="premium_f5">No ads and unlimited routes</li>
       </ul>
+      <p class="sos-gratis" data-i18n="sos_gratis">🛡️ Crash detection and SOS are free for everyone, always.</p>
       <button id="btn-premium" class="btn premium-cta" data-i18n="premium_cta">Go Premium</button>
       <p id="premium-activo" class="premium-ok" style="display:none" data-i18n="premium_activo">✅ You are Premium. Thanks for supporting the app!</p>
     </section>

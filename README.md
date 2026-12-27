@@ -16,7 +16,7 @@ App (PWA) para motoristas, pensada para **monetizar**. Funciona en **PC** y **m�
 - 🏍️ Mi Moto: ficha de la moto con **foto**, datos (marca, modelo, consumo, depósito, km) y **desgaste por mantenimiento** (aceite, cadena, neumáticos…) con barras de aviso.
 - 📅 Eventos: organiza quedadas de club (nombre, lugar, fecha, hora) y compártelas.
 - 🛒 Tienda: piezas y equipo con enlaces de **afiliado** (RevZilla, eBay y Amazon) → comisión por venta.
-- 👑 Premium: membresía mensual ($2.99) con paywall listo para Stripe.
+- 👑 Premium: $4.99 al mes o $39.99 al año, con paywall listo para Stripe. El SOS y la detección de caídas son gratis.
 
 ## ⚙️ Activar la monetización — qué tienes que conseguir tú
 
@@ -28,7 +28,7 @@ Edita `js/config.js` y rellena estas claves (la app funciona en modo demo sin el
 | `AMAZON_TAG` | Amazon Associates (programa de afiliados) | Comisión por compras en Amazon |
 | `REVZILLA_IMPACT` | RevZilla vía red **Impact** | Comisión por compras en RevZilla |
 | `EBAY_CAMPID` | eBay Partner Network (nº de campaña) | Comisión por compras en eBay |
-| `STRIPE_PAYMENT_LINK` | Stripe → Payment Link de 2.99/mes | Cobrar la membresía Premium |
+| `STRIPE_LINK_MENSUAL` / `STRIPE_LINK_ANUAL` | Stripe → Payment Links de 4.99/mes y 39.99/año | Cobrar la membresía Premium |
 | `PAIS` / `PRECIO_COMBUSTIBLE` | Tu país y precio por litro | Cálculo de gasolina. Precio en vivo necesita la fuente oficial de tu país. |
 
 > Todas requieren una cuenta a tu nombre y aprobación de cada programa. Yo dejo
@@ -105,6 +105,6 @@ Inspirado en lo más valorado de las apps líderes, para añadir por fases:
 
 ## Cómo se gana dinero
 
-1. **Membresía Premium** ($2.99/mes vía Stripe) que desbloquea las funciones marcadas arriba.
+1. **Membresía Premium** ($4.99/mes o $39.99/año). Por ahora ninguna función está bloqueada.
 2. **Comisión de afiliado** por cada pieza/equipo comprado desde la Tienda (RevZilla, eBay, Amazon).
 3. (Futuro) Anuncios para usuarios gratuitos / packs de rutas premium.

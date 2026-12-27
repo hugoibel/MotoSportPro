@@ -14,7 +14,7 @@ const I18N = {
     premium_activo: '✅ Eres Premium. ¡Gracias por apoyar la app!',
     premium_f1: 'Rutas curvas inteligentes (las mejores carreteras)',
     premium_f2: 'Mapas sin conexión para viajes largos',
-    premium_f3: 'Detección de caídas y aviso SOS automático',
+    premium_f3: 'Modo Pista con tiempos por vuelta',
     premium_f4: 'Estadísticas avanzadas e inclinación en curva',
     premium_f5: 'Sin anuncios y rutas ilimitadas',
     ajustes: 'Ajustes', idioma: 'Idioma',
@@ -39,7 +39,7 @@ const I18N = {
     premium_activo: '✅ You are Premium. Thanks for supporting the app!',
     premium_f1: 'Smart curvy routes (the best roads)',
     premium_f2: 'Offline maps for long trips',
-    premium_f3: 'Crash detection with automatic SOS',
+    premium_f3: 'Track Mode with lap times',
     premium_f4: 'Advanced stats and lean angle',
     premium_f5: 'No ads and unlimited routes',
     ajustes: 'Settings', idioma: 'Language',
@@ -64,7 +64,7 @@ const I18N = {
     premium_activo: '✅ Du bist Premium. Danke für die Unterstützung!',
     premium_f1: 'Intelligente Kurvenrouten (die besten Straßen)',
     premium_f2: 'Offline-Karten für lange Touren',
-    premium_f3: 'Sturzerkennung mit automatischem SOS',
+    premium_f3: 'Rennstreckenmodus mit Rundenzeiten',
     premium_f4: 'Erweiterte Statistiken und Schräglage',
     premium_f5: 'Keine Werbung und unbegrenzte Routen',
     ajustes: 'Einstellungen', idioma: 'Sprache',
@@ -89,7 +89,7 @@ const I18N = {
     premium_activo: '✅ Vous êtes Premium. Merci de soutenir l\'app !',
     premium_f1: 'Itinéraires sinueux intelligents (les meilleures routes)',
     premium_f2: 'Cartes hors ligne pour les longs trajets',
-    premium_f3: 'Détection de chute avec SOS automatique',
+    premium_f3: 'Mode Circuit avec temps au tour',
     premium_f4: 'Statistiques avancées et angle d\'inclinaison',
     premium_f5: 'Sans publicité et trajets illimités',
     ajustes: 'Réglages', idioma: 'Langue',
@@ -114,7 +114,7 @@ const I18N = {
     premium_activo: '✅ Sei Premium. Grazie per il supporto!',
     premium_f1: 'Percorsi tortuosi intelligenti (le strade migliori)',
     premium_f2: 'Mappe offline per i viaggi lunghi',
-    premium_f3: 'Rilevamento cadute con SOS automatico',
+    premium_f3: 'Modalità Pista con tempi sul giro',
     premium_f4: 'Statistiche avanzate e angolo di piega',
     premium_f5: 'Senza pubblicità e percorsi illimitati',
     ajustes: 'Impostazioni', idioma: 'Lingua',
@@ -301,6 +301,13 @@ Object.assign(I18N.it, {
   backup_lleno: "Spazio insufficiente sul telefono. Non è stato modificato nulla.",
   backup_rutas: "Percorsi aggiunti"
 });
+
+// --- Planes Premium y SOS gratis ---
+Object.assign(I18N.es, { plan_ano: "al año", plan_anual: "Anual", plan_mensual: "Mensual", plan_al_mes: "Sale a {p} al mes", plan_ahorro: "Ahorra un {n} %", sos_gratis: "🛡️ La detección de caídas y el SOS son gratis para todos, siempre.", plan_no: "Este plan aún no está disponible." });
+Object.assign(I18N.en, { plan_ano: "per year", plan_anual: "Yearly", plan_mensual: "Monthly", plan_al_mes: "Just {p} a month", plan_ahorro: "Save {n}%", sos_gratis: "🛡️ Crash detection and SOS are free for everyone, always.", plan_no: "This plan is not available yet." });
+Object.assign(I18N.de, { plan_ano: "pro Jahr", plan_anual: "Jährlich", plan_mensual: "Monatlich", plan_al_mes: "Nur {p} im Monat", plan_ahorro: "{n} % sparen", sos_gratis: "🛡️ Sturzerkennung und SOS sind für alle kostenlos, immer.", plan_no: "Dieser Tarif ist noch nicht verfügbar." });
+Object.assign(I18N.fr, { plan_ano: "par an", plan_anual: "Annuel", plan_mensual: "Mensuel", plan_al_mes: "Soit {p} par mois", plan_ahorro: "Économisez {n} %", sos_gratis: "🛡️ La détection de chute et le SOS sont gratuits pour tous, toujours.", plan_no: "Cette formule n'est pas encore disponible." });
+Object.assign(I18N.it, { plan_ano: "all'anno", plan_anual: "Annuale", plan_mensual: "Mensile", plan_al_mes: "Solo {p} al mese", plan_ahorro: "Risparmia il {n}%", sos_gratis: "🛡️ Il rilevamento cadute e il SOS sono gratis per tutti, sempre.", plan_no: "Questo piano non è ancora disponibile." });
 
 // --- UI premium: confirmaciones, resumen de rutas y GPX ---
 Object.assign(I18N.es, {

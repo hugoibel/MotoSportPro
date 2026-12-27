@@ -724,6 +724,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   $('btn-start').addEventListener('click', iniciarGrabacion);
   $('btn-stop').addEventListener('click', pararGrabacion);
   $('btn-premium').addEventListener('click', () => Premium.comprar());
+  document.querySelectorAll('.plan').forEach(b => b.addEventListener('click', () => Premium.elegir(b.dataset.plan)));
+  document.addEventListener('idioma-cambiado', () => Premium.render());
 
   // Navegación: buscador de destino + "Comenzar navegación" (arranca la grabación)
   Nav.init();
