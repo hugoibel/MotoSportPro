@@ -785,11 +785,12 @@ window.addEventListener('DOMContentLoaded', async () => {
   });
   $('ruta-modal').addEventListener('click', e => { if (e.target === $('ruta-modal')) cerrarRutaDetalle(); });
 
-  // Copia de seguridad de fotos (exportar / importar)
+  // Copia de seguridad (exportar / importar)
   $('btn-export').addEventListener('click', () => Backup.exportar());
   $('btn-import').addEventListener('click', () => $('import-file').click());
   $('import-file').addEventListener('change', e => {
     if (e.target.files[0]) Backup.importar(e.target.files[0]);
+    e.target.value = '';   // permite volver a elegir el mismo archivo
   });
 
   // Conmutador de unidades MI / KM
