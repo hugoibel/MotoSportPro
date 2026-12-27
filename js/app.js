@@ -718,7 +718,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   Units.init();
   actualizarEtiquetas();
 
-  await Mapa.init('map');
+  try { await Mapa.init('map'); }
+  finally { document.dispatchEvent(new Event('app-lista')); }   // retira la pantalla de entrada
 
   $('btn-start').addEventListener('click', iniciarGrabacion);
   $('btn-stop').addEventListener('click', pararGrabacion);

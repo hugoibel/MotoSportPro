@@ -79,7 +79,7 @@ MotoSportPro/
 │   ├── premium.js    Membresía / paywall
 │   └── app.js        Lógica: GPS, telemetría, navegación
 ├── icons/            Iconos de la app
-└── gen_iconos.py     Generador de iconos (ya ejecutado)
+└── gen_iconos.py     Generador del emblema y los iconos (ya ejecutado)
 ```
 
 ## Tecnología

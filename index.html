@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#090b11" />
   <!-- iOS/Android: abrir como app a pantalla completa (sin barra del navegador) -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -22,6 +22,78 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- ===== ENTRADA: la moto enciende los faros y el cuentavueltas sube =====
+       Va en línea (sin esperar a ningún archivo) para pintarse al instante.
+       El dibujo sale de: gen_iconos.py (opción "emblema") -->
+  <div id="intro" aria-hidden="true">
+    <div class="in-escena">
+      <svg class="in-emblema" viewBox="-230 -222 460 440">
+<defs>
+<linearGradient id="gCarena" x1="0" y1="-160" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8a3a"/><stop offset=".55" stop-color="#ff5c2a"/><stop offset="1" stop-color="#b92f0c"/></linearGradient>
+<linearGradient id="gCupula" x1="0" y1="-160" x2="0" y2="-50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9b8d4"/><stop offset="1" stop-color="#1b2232"/></linearGradient>
+<linearGradient id="gArco" x1="-200" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46526a"/><stop offset=".55" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ff3b2a"/></linearGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe3cf" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+</defs>
+<path class="in-pista" d="M-167.9 117.6A205 205 0 1 1 167.9 117.6" fill="none" stroke="#1d2433" stroke-width="16" stroke-linecap="round"/>
+<path class="in-arco" d="M-167.9 117.6A205 205 0 1 1 167.9 117.6" pathLength="100" fill="none" stroke="url(#gArco)" stroke-width="16" stroke-linecap="round"/>
+<g class="in-moto">
+<rect x="-25" y="52" width="50" height="150" rx="24" fill="#05070b" stroke="#3a4459" stroke-width="4"/>
+<path d="M0 74V190" stroke="#3a4459" stroke-width="4" stroke-dasharray="12 9"/>
+<g><path d="M58-72 L132-60 L136-48 L60-52Z" fill="#2b3447"/>
+<path d="M60-84 L100-110 L106-101 L66-72Z" fill="#2b3447"/>
+<path d="M95-117 Q98-125 107-126 L142-129 Q151-129 149-120 L145-106 Q142-98 133-97 L107-94 Q98-94 96-102Z" fill="#dfe6f2"/>
+<path d="M25 70 H37 V160 H25Z" fill="#c9d2e2"/>
+<path d="M92 18 L122 6 L126 58 L84 138 L50 112Z" fill="#8f2409"/>
+<path d="M-1-62 L56-82 L108-52 L122 0 L94 56 L52 104 L34 64 L-1 52Z" fill="url(#gCarena)"/>
+<path d="M-1 22 L30 26 L22 48 L-1 52Z" fill="#0b0e15"/>
+<path d="M13 4 L108-42 L114-10 L86 20 L38 25Z" fill="#0b0e15"/></g><g transform="scale(-1 1)"><path d="M58-72 L132-60 L136-48 L60-52Z" fill="#2b3447"/>
+<path d="M60-84 L100-110 L106-101 L66-72Z" fill="#2b3447"/>
+<path d="M95-117 Q98-125 107-126 L142-129 Q151-129 149-120 L145-106 Q142-98 133-97 L107-94 Q98-94 96-102Z" fill="#dfe6f2"/>
+<path d="M25 70 H37 V160 H25Z" fill="#c9d2e2"/>
+<path d="M92 18 L122 6 L126 58 L84 138 L50 112Z" fill="#8f2409"/>
+<path d="M-1-62 L56-82 L108-52 L122 0 L94 56 L52 104 L34 64 L-1 52Z" fill="url(#gCarena)"/>
+<path d="M-1 22 L30 26 L22 48 L-1 52Z" fill="#0b0e15"/>
+<path d="M13 4 L108-42 L114-10 L86 20 L38 25Z" fill="#0b0e15"/></g>
+<path d="M0-62 L56-82 L66-76 L30-28 L0-18 L-30-28 L-66-76 L-56-82Z" fill="#fff" opacity=".2"/>
+<path d="M0-160C34-160 50-124 57-80L0-60L-57-80C-50-124-34-160 0-160Z" fill="url(#gCupula)"/>
+<path d="M-36 98Q0 62 36 98L28 122Q0 98-28 122Z" fill="#ff5c2a"/>
+</g>
+<g class="in-luz"><g><path d="M26 5 L104-32 L107-13 L82 9 L42 15Z" fill="#fff"/><ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/></g><g transform="scale(-1 1)"><path d="M26 5 L104-32 L107-13 L82 9 L42 15Z" fill="#fff"/><ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/></g></g>
+      </svg>
+      <div class="in-suelo"></div>
+    </div>
+    <svg class="in-logo" viewBox="-2 -70 723 74"><path fill="#fff" d="M60.8 -64.3H75.6Q77.7 -64.3 77.3 -62.2L66.5 -2.1Q66.1 0 64 0H55.8Q53.7 0 54.1 -2.1L62.6 -49.5H62.2L46 -16Q45 -14 43.1 -14H34.7Q32.8 -14 32.6 -16L28.2 -49.6H27.8L19.3 -2.1Q19.1 -0.9 18.6 -0.5Q18.1 0 16.8 0H8.6Q6.5 0 6.9 -2.1L17.7 -62.2Q18.1 -64.3 20.2 -64.3H35.1Q36.5 -64.3 36.7 -62.9L41 -27.6H41.6L58.6 -62.9Q59.2 -64.3 60.8 -64.3ZM103.6 -11H110.7Q113.9 -11 115.5 -12.4Q117.1 -13.7 117.6 -16.9L123.1 -47.4Q123.7 -50.6 122.6 -52Q121.5 -53.3 118.3 -53.3H111.2Q108 -53.3 106.5 -52Q104.9 -50.6 104.3 -47.4L98.8 -16.9Q98.3 -13.7 99.3 -12.4Q100.4 -11 103.6 -11ZM110.8 0H99.6Q91.7 0 88.2 -4.2Q84.6 -8.4 86 -16.3L91.7 -48Q93.2 -55.9 98.2 -60.1Q103.3 -64.3 111.2 -64.3H122.4Q130.3 -64.3 133.8 -60.1Q137.4 -55.9 135.9 -48L130.2 -16.3Q128.8 -8.4 123.8 -4.2Q118.7 0 110.8 0ZM164.2 0H155.8Q153.6 0 154 -2.1L163 -52.2Q163.2 -53.3 162.1 -53.3H150.7Q148.6 -53.3 149 -55.4L150.2 -62.2Q150.6 -64.3 152.7 -64.3H190.5Q192.6 -64.3 192.2 -62.2L191 -55.4Q190.6 -53.3 188.5 -53.3H177.1Q175.9 -53.3 175.7 -52.2L166.7 -2.1Q166.3 0 164.2 0ZM213.1 -11H220.2Q223.4 -11 225 -12.4Q226.6 -13.7 227.1 -16.9L232.6 -47.4Q233.2 -50.6 232.1 -52Q231 -53.3 227.8 -53.3H220.7Q217.5 -53.3 216 -52Q214.4 -50.6 213.8 -47.4L208.3 -16.9Q207.8 -13.7 208.8 -12.4Q209.9 -11 213.1 -11ZM220.3 0H209.1Q201.2 0 197.7 -4.2Q194.1 -8.4 195.5 -16.3L201.2 -48Q202.7 -55.9 207.7 -60.1Q212.8 -64.3 220.7 -64.3H231.9Q239.8 -64.3 243.3 -60.1Q246.9 -55.9 245.4 -48L239.7 -16.3Q238.3 -8.4 233.3 -4.2Q228.2 0 220.3 0Z"/><path fill="#ff5c2a" d="M255.2 -16.4 255.5 -18.4Q255.9 -20.5 258 -20.5H266.5Q268.6 -20.5 268.2 -18.4L268.1 -17.6Q267.4 -13.8 268.6 -12.4Q269.9 -11 273.9 -11H278.6Q282.5 -11 284.3 -12.5Q286.1 -14 286.9 -18.1L287.1 -19.3Q287.6 -22.2 285.5 -23.8Q283.5 -25.3 280 -25.6Q276.6 -25.9 272.7 -26.8Q268.8 -27.6 265.5 -29Q262.3 -30.3 260.6 -34.2Q259 -38.2 260.1 -44.4L260.7 -47.9Q262.1 -55.7 267.3 -60Q272.5 -64.3 280.3 -64.3H290.3Q298.2 -64.3 301.8 -60Q305.4 -55.7 304 -47.9L303.7 -46Q303.3 -43.9 301.2 -43.9H292.7Q290.6 -43.9 291 -46L291.1 -46.6Q291.8 -50.5 290.5 -51.9Q289.3 -53.3 285.3 -53.3H281.4Q277.3 -53.3 275.6 -51.8Q273.8 -50.2 273 -45.7L272.7 -43.8Q271.8 -39.1 279.9 -38.4Q288.3 -37.7 294.4 -35Q297.6 -33.5 299.3 -29.6Q300.9 -25.8 299.9 -19.8L299.3 -16.4Q297.8 -8.6 292.7 -4.3Q287.5 0 279.7 0H268.8Q261 0 257.4 -4.3Q253.7 -8.6 255.2 -16.4ZM323.3 0H314.8Q312.7 0 313.1 -2.1L323.9 -62.2Q324.3 -64.3 326.4 -64.3H350.8Q358.6 -64.3 362.1 -60Q365.6 -55.8 364.2 -48L362.5 -38.4Q361.1 -30.6 356 -26.4Q351 -22.1 343.2 -22.1H330.6Q329.4 -22.1 329.2 -21L325.8 -2.1Q325.4 0 323.3 0ZM332.5 -33.2H343.1Q346.3 -33.2 347.8 -34.5Q349.4 -35.9 349.9 -39L351.4 -47.4Q352 -50.6 351 -52Q349.9 -53.3 346.7 -53.3H336.1Q335 -53.3 334.8 -52.2L331.6 -34.3Q331.4 -33.2 332.5 -33.2ZM390.2 -11H397.3Q400.5 -11 402.1 -12.4Q403.7 -13.7 404.2 -16.9L409.7 -47.4Q410.3 -50.6 409.2 -52Q408.1 -53.3 404.9 -53.3H397.8Q394.6 -53.3 393.1 -52Q391.5 -50.6 390.9 -47.4L385.4 -16.9Q384.9 -13.7 385.9 -12.4Q387 -11 390.2 -11ZM397.4 0H386.2Q378.3 0 374.8 -4.2Q371.2 -8.4 372.6 -16.3L378.3 -48Q379.8 -55.9 384.8 -60.1Q389.9 -64.3 397.8 -64.3H409Q416.9 -64.3 420.4 -60.1Q424 -55.9 422.5 -48L416.8 -16.3Q415.4 -8.4 410.4 -4.2Q405.3 0 397.4 0ZM441.5 0H433Q430.9 0 431.3 -2.1L442.1 -62.2Q442.5 -64.3 444.6 -64.3H468.4Q476.2 -64.3 479.8 -60Q483.4 -55.7 482 -47.9L480.6 -40.1Q478.6 -28.8 469 -25.1L468.9 -24.7L475.6 -2.4Q476.1 0 473.5 0H465.4Q463.6 0 462.9 -0.4Q462.1 -0.8 461.9 -2.1L455.8 -23.7H449.1Q447.9 -23.7 447.7 -22.6L444 -2.1Q443.6 0 441.5 0ZM450.8 -33.9H460.6Q463.8 -33.9 465.5 -35.2Q467.3 -36.6 467.8 -39.6L469.2 -47.4Q469.8 -50.5 468.5 -51.9Q467.3 -53.3 464.1 -53.3H454.3Q453.2 -53.3 453 -52.2L449.9 -35Q449.7 -33.9 450.8 -33.9ZM510.5 0H502.1Q499.9 0 500.3 -2.1L509.3 -52.2Q509.5 -53.3 508.4 -53.3H497Q494.9 -53.3 495.3 -55.4L496.5 -62.2Q496.9 -64.3 499 -64.3H536.8Q538.9 -64.3 538.5 -62.2L537.3 -55.4Q536.9 -53.3 534.8 -53.3H523.4Q522.2 -53.3 522 -52.2L513 -2.1Q512.6 0 510.5 0Z"/><path fill="#fff" d="M550.5 0H542Q539.9 0 540.3 -2.1L551.1 -62.2Q551.5 -64.3 553.6 -64.3H578Q585.8 -64.3 589.3 -60Q592.8 -55.8 591.4 -48L589.7 -38.4Q588.3 -30.6 583.2 -26.4Q578.2 -22.1 570.4 -22.1H557.8Q556.6 -22.1 556.4 -21L553 -2.1Q552.6 0 550.5 0ZM559.7 -33.2H570.3Q573.5 -33.2 575 -34.5Q576.6 -35.9 577.1 -39L578.6 -47.4Q579.2 -50.6 578.2 -52Q577.1 -53.3 573.9 -53.3H563.3Q562.2 -53.3 562 -52.2L558.8 -34.3Q558.6 -33.2 559.7 -33.2ZM608.5 0H600Q597.9 0 598.3 -2.1L609.1 -62.2Q609.5 -64.3 611.6 -64.3H635.4Q643.2 -64.3 646.8 -60Q650.4 -55.7 649 -47.9L647.6 -40.1Q645.6 -28.8 636 -25.1L635.9 -24.7L642.6 -2.4Q643.1 0 640.5 0H632.4Q630.6 0 629.9 -0.4Q629.1 -0.8 628.9 -2.1L622.8 -23.7H616.1Q614.9 -23.7 614.7 -22.6L611 -2.1Q610.6 0 608.5 0ZM617.8 -33.9H627.6Q630.8 -33.9 632.5 -35.2Q634.3 -36.6 634.8 -39.6L636.2 -47.4Q636.8 -50.5 635.5 -51.9Q634.3 -53.3 631.1 -53.3H621.3Q620.2 -53.3 620 -52.2L616.9 -35Q616.7 -33.9 617.8 -33.9ZM677.1 -11H684.2Q687.4 -11 689 -12.4Q690.6 -13.7 691.1 -16.9L696.6 -47.4Q697.2 -50.6 696.1 -52Q695 -53.3 691.8 -53.3H684.7Q681.5 -53.3 680 -52Q678.4 -50.6 677.8 -47.4L672.3 -16.9Q671.8 -13.7 672.8 -12.4Q673.9 -11 677.1 -11ZM684.3 0H673.1Q665.2 0 661.7 -4.2Q658.1 -8.4 659.5 -16.3L665.2 -48Q666.7 -55.9 671.7 -60.1Q676.8 -64.3 684.7 -64.3H695.9Q703.8 -64.3 707.3 -60.1Q710.9 -55.9 709.4 -48L703.7 -16.3Q702.3 -8.4 697.3 -4.2Q692.2 0 684.3 0Z"/></svg>
+    <p id="intro-lema" class="in-lema">Tu copiloto en moto</p>
+  </div>
+  <script>
+    // Se quita cuando la app está lista (mínimo 2 s para ver la animación, máximo
+    // 4 s aunque falle la red). Un toque la salta. No sale al recargar, ni si hay una
+    // salida a medias por recuperar: ahí lo urgente es volver a la ruta.
+    (function () {
+      var el = document.getElementById('intro'), t0 = Date.now(), guardado = null, ver = true;
+      try {
+        guardado = localStorage.getItem('msp_idioma');
+        ver = !sessionStorage.getItem('msp_intro') && !localStorage.getItem('msp_sesion_activa');
+        sessionStorage.setItem('msp_intro', '1');
+      } catch (e) {}
+      if (!ver) { el.remove(); return; }
+      // Aquí i18n.js aún no ha cargado, por eso los textos van en este bloque
+      var lemas = { es: 'Tu copiloto en moto', en: 'Your riding copilot', de: 'Dein Copilot auf dem Motorrad',
+        fr: 'Ton copilote à moto', it: 'Il tuo copilota in moto' };
+      var lang = guardado || (navigator.language || 'es').slice(0, 2);
+      if (lemas[lang]) document.getElementById('intro-lema').textContent = lemas[lang];
+      var fuera = false;
+      function salir() {
+        if (fuera) return;
+        fuera = true;
+        el.classList.add('fuera');
+        setTimeout(function () { el.remove(); }, 480);
+      }
+      el.addEventListener('click', salir);
+      document.addEventListener('app-lista', function () { setTimeout(salir, Math.max(0, 2000 - (Date.now() - t0))); });
+      setTimeout(salir, 4000);
+    })();
+  </script>
   <header class="topbar">
     <h1>Moto<span>Sport</span>Pro</h1>
     <div class="topbar-right">
