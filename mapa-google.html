@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b11" />
+  <meta name="robots" content="noindex" />
+  <title>KinRoar · Google map test</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;600;700&display=swap" />
+  <style>
+    :root { --bg:#090b11; --sup:#141925; --sup2:#1d2433; --txt:#e9edf4; --mut:#9aa3b6; --ac:#ff5c2a; --ok:#2ad17a; --av:#ffc14d; }
+    * { box-sizing:border-box; margin:0 }
+    [hidden] { display:none !important }
+    html,body { height:100%; background:var(--bg); color:var(--txt); font:16px/1.45 Inter,system-ui,sans-serif; overscroll-behavior:none }
+    button,input,a { font:inherit; color:inherit }
+    :focus-visible { outline:3px solid #fff; outline-offset:2px }
+    #mapa { position:fixed; inset:0 }
+    .flota { box-shadow:0 6px 22px rgba(0,0,0,.5); background:var(--sup); border:1px solid rgba(255,255,255,.12) }
+    #arriba { position:fixed; z-index:2; top:calc(12px + env(safe-area-inset-top)); left:12px; right:12px; max-width:560px; margin:auto }
+    #caja { display:flex; align-items:center; gap:8px; border-radius:16px; padding:0 6px 0 14px }
+    #caja img { width:26px; height:30px }
+    #q { flex:1; min-width:0; height:54px; border:0; background:none; outline:none }
+    #q::placeholder { color:var(--mut) }
+    #caja:focus-within { border-color:var(--ac) }
+    .ico { width:44px; height:44px; border:0; background:none; border-radius:12px; font-size:1.1rem; cursor:pointer }
+    #lista { list-style:none; padding:0; margin-top:8px; border-radius:16px; overflow:auto; max-height:50vh }
+    #lista button { width:100%; min-height:56px; text-align:left; padding:10px 14px; border:0; background:none; cursor:pointer; border-bottom:1px solid rgba(255,255,255,.07) }
+    #lista button:active { background:var(--sup2) }
+    #lista b { display:block; font-weight:600 } #lista small, .mut { color:var(--mut) }
+    #lista p { padding:14px }
+    #lados { position:fixed; z-index:1; right:12px; top:calc(80px + env(safe-area-inset-top)); display:grid; gap:10px }
+    #lados button { width:52px; height:52px; border-radius:16px; font-size:1.3rem; cursor:pointer }
+    #ficha { position:fixed; z-index:2; left:12px; right:12px; bottom:calc(28px + env(safe-area-inset-bottom)); max-width:560px; margin:auto; border-radius:20px; padding:16px }
+    #ficha h2 { font:700 1.3rem/1.2 Rajdhani,sans-serif; margin:8px 44px 4px 0 }
+    #ficha .cerrar { position:absolute; right:8px; top:8px }
+    #sello { display:inline-block; padding:3px 10px; border-radius:99px; font-size:.8rem; font-weight:700; background:var(--av); color:#14100c }
+    #sello.si { background:var(--ok) }
+    .btn { display:block; width:100%; min-height:52px; margin-top:14px; padding:13px; border:0; border-radius:14px; background:var(--ac); color:#14100c; font-weight:700; text-align:center; text-decoration:none; cursor:pointer }
+    #puerta { position:fixed; inset:0; z-index:5; background:var(--bg); display:grid; place-items:center; padding:24px; overflow:auto }
+    #puerta form { width:100%; max-width:420px }
+    #puerta img { width:72px; display:block; margin-bottom:14px }
+    #puerta h1 { font:700 1.8rem/1.15 Rajdhani,sans-serif; margin-bottom:8px }
+    #puerta label { display:block; margin:18px 0 6px; font-weight:600 }
+    #k { width:100%; height:52px; border-radius:14px; border:1px solid #44506a; background:var(--sup); padding:0 14px }
+    #error { color:#ff9aa9; margin-top:10px }
+  </style>
+</head>
+<body>
+  <div id="mapa"></div>
+  <div id="arriba" hidden>
+    <div id="caja" class="flota">
+      <img src="icons/emblema.svg" alt="KinRoar" />
+      <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" data-ph="buscar" />
+      <button id="limpiar" class="ico" type="button" data-al="borrar" hidden>✕</button>
+    </div>
+    <ul id="lista" class="flota" hidden></ul>
+  </div>
+  <div id="lados" hidden>
+    <button id="capa" class="flota" type="button" data-al="capa" aria-pressed="true">🛰️</button>
+    <button id="yo" class="flota" type="button" data-al="yo">◎</button>
+    <button id="olvidar" class="flota" type="button" data-al="olvidar">🔑</button>
+  </div>
+  <section id="ficha" class="flota" hidden aria-live="polite">
+    <button class="ico cerrar" type="button" data-al="borrar">✕</button>
+    <span id="sello"></span>
+    <h2 id="dir"></h2>
+    <p id="nota" class="mut"></p>
+    <a id="ir" class="btn" target="_blank" rel="noopener" data-t="ir"></a>
+  </section>
+  <div id="puerta">
+    <form id="f" novalidate>
+      <img src="icons/emblema.svg" alt="" />
+      <h1 data-t="titulo"></h1>
+      <p class="mut" data-t="intro"></p>
+      <label for="k" data-t="clave"></label>
+      <input id="k" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…" />
+      <p id="error" role="alert"></p>
+      <button class="btn" data-t="abrir"></button>
+    </form>
+  </div>
+
+  <script src="js/gmap.js"></script>
+  <script>
+  (() => {
+    const T = {
+      en: { titulo: 'Google map test', intro: 'Paste your Google key once. It stays on this phone only.', clave: 'Google Maps key', abrir: 'Open the map',
+        mala: 'That does not look like a Google key. It starts with AIza and has 39 characters.', rechazada: 'Google rejected the key. Check billing, the two enabled APIs and the allowed website.', red: 'Google Maps could not load. Check your connection.',
+        buscar: 'Search an address', borrar: 'Clear', capa: 'Satellite view', yo: 'My location', olvidar: 'Change key', nada: 'No results', fallo: 'Search failed. Is "Places API (New)" enabled?',
+        exacta: 'Exact address', aprox: 'Approximate', movido: 'Point moved by you', nota: 'Not on the door? Hold the pin and drag it.', ir: 'Navigate with Google Maps', gps: 'Location is off. Allow it in your phone settings.' },
+      es: { titulo: 'Prueba del mapa de Google', intro: 'Pega tu clave de Google una vez. Se queda solo en este teléfono.', clave: 'Clave de Google Maps', abrir: 'Abrir el mapa',
+        mala: 'No parece una clave de Google. Empieza por AIza y tiene 39 caracteres.', rechazada: 'Google rechazó la clave. Revisa la facturación, las dos API activadas y la web permitida.', red: 'No se pudo cargar Google Maps. Revisa tu conexión.',
+        buscar: 'Busca una dirección', borrar: 'Borrar', capa: 'Vista satélite', yo: 'Mi posición', olvidar: 'Cambiar clave', nada: 'Sin resultados', fallo: 'Falló la búsqueda. ¿Está activada «Places API (New)»?',
+        exacta: 'Dirección exacta', aprox: 'Aproximada', movido: 'Punto movido por ti', nota: '¿No está en la puerta? Mantén el pin y arrástralo.', ir: 'Navegar con Google Maps', gps: 'La ubicación está apagada. Permítela en los ajustes del teléfono.' }
+    };
+    const lang = (navigator.language || 'en').startsWith('es') ? 'es' : 'en', t = T[lang];
+    const $ = id => document.getElementById(id), ver = (id, si) => { $(id).hidden = !si; };
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+    document.querySelectorAll('[data-al]').forEach(e => e.setAttribute('aria-label', t[e.dataset.al]));
+    $('q').placeholder = t.buscar; $('q').setAttribute('aria-label', t.buscar);
+
+    const puerta = msg => { ver('puerta', true); ver('arriba', false); ver('lados', false); ver('ficha', false); $('error').textContent = msg || ''; };
+    GMapa.alFallarClave = () => { GMapa.borrarClave(); puerta(t.rechazada); };
+
+    async function abrir() {
+      try {
+        await GMapa.cargar(lang);
+        await GMapa.crear($('mapa'), { lat: 39.5, lng: -98.35 });
+        if (!GMapa.clave()) return;           // rechazada mientras cargaba
+        ver('puerta', false); ver('arriba', true); ver('lados', true);
+        if (navigator.geolocation) navigator.geolocation.watchPosition(
+          p => GMapa.posicion(p.coords.latitude, p.coords.longitude, p.coords.accuracy), () => {}, { enableHighAccuracy: true });
+      } catch (e) { if (e.message !== 'clave') puerta(t.red); }
+    }
+    $('f').onsubmit = e => {
+      e.preventDefault();
+      if (!GMapa.pareceClave($('k').value)) { $('error').textContent = t.mala; return; }
+      GMapa.guardarClave($('k').value);
+      // Tras un rechazo hay que recargar: Google solo se puede cargar una vez
+      if (window.google && google.maps) location.reload(); else { $('error').textContent = ''; abrir(); }
+    };
+
+    const aviso = txt => { const p = document.createElement('p'); p.textContent = txt; $('lista').replaceChildren(p); ver('lista', true); };
+    const limpiar = () => { GMapa.anularBusqueda(); clearTimeout(espera); $('q').value = ''; ver('limpiar', false); ver('lista', false); ver('ficha', false); GMapa.quitar(); };
+    let espera;
+    $('q').oninput = () => {
+      clearTimeout(espera); ver('limpiar', !!$('q').value);
+      if ($('q').value.trim().length < 3) { GMapa.anularBusqueda(); ver('lista', false); return; }
+      espera = setTimeout(async () => {
+        try {
+          const r = await GMapa.buscar($('q').value);
+          if (!r) return;
+          if (!r.length) return aviso(t.nada);
+          $('lista').replaceChildren(...r.map(p => {
+            const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('b'), s = document.createElement('small');
+            b.type = 'button'; n.textContent = (p.mainText || p.text).text; s.textContent = p.secondaryText ? p.secondaryText.text : '';
+            b.append(n, s); b.onclick = () => elegir(p, n.textContent); li.append(b); return li;
+          }));
+          ver('lista', true); ver('ficha', false);
+        } catch (e) { aviso(t.fallo); }
+      }, 350);
+    };
+    const pintar = d => {
+      $('sello').textContent = d.movido ? t.movido : d.exacta ? t.exacta : t.aprox;
+      $('sello').className = d.exacta || d.movido ? 'si' : '';
+      $('dir').textContent = d.direccion; $('nota').textContent = t.nota;
+      $('ir').href = GMapa.enlaceNavegar(); ver('ficha', true);
+    };
+    async function elegir(p, nombre) {
+      $('q').value = nombre; $('q').blur(); ver('lista', false);
+      try { pintar(await GMapa.abrir(p)); } catch (e) { aviso(t.fallo); }
+    }
+    GMapa.alMover = pintar;
+    $('limpiar').onclick = limpiar; document.querySelector('.cerrar').onclick = limpiar;
+    $('capa').onclick = () => { const si = $('capa').getAttribute('aria-pressed') !== 'true'; $('capa').setAttribute('aria-pressed', si); $('capa').textContent = si ? '🛰️' : '🗺️'; GMapa.satelite(si); };
+    $('yo').onclick = () => { if (GMapa._yo) GMapa.irAMi(); else aviso(t.gps); };
+    $('olvidar').onclick = () => { GMapa.borrarClave(); location.reload(); };
+    if (GMapa.clave()) abrir();
+  })();
+  </script>
+</body>
+</html>
