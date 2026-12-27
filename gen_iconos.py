@@ -1,7 +1,7 @@
 """Genera el emblema y los iconos de KinRoar.
-Diseño: deportiva vista de frente, con los faros encendidos, dentro del arco de
-un cuentavueltas que llega a la zona roja. En la pantalla de entrada
-(index.html, bloque #intro) la acompaña una custom clásica.
+Icono: escudo con la K y las ondas del rugido, también en la cabecera de la app.
+Entrada (index.html, bloque #intro): una custom clásica y una deportiva de frente,
+bajo el arco de un cuentavueltas coronado por el escudo.
 
 Necesita:  pip install cairosvg
 Ejecutar:  python gen_iconos.py            -> escribe icons/
@@ -98,11 +98,6 @@ def escudo():
 G_ESCUDO = '<linearGradient id="gEscudo" x1="-84" y1="0" x2="84" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a45"/><stop offset="1" stop-color="#ff3224"/></linearGradient>'
 
 
-def emblema():
-    """Emblema del icono: la deportiva sola, que se lee bien en pequeño."""
-    return DEFS + cuentavueltas(205) + deportiva()
-
-
 def entrada():
     """Dibujo de la pantalla de entrada: la custom y la deportiva, juntas."""
     return f"""{DEFS}
@@ -113,12 +108,12 @@ def entrada():
 
 
 def icono(escala, redondo=0):
-    """escala: tamaño del emblema (maskable lo quiere dentro del 80 % central)."""
+    """escala: tamaño del escudo (maskable lo quiere dentro del 80 % central)."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
 <radialGradient id="f" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#2a3247"/><stop offset=".6" stop-color="#111622"/><stop offset="1" stop-color="#090b11"/></radialGradient>
 <radialGradient id="b"><stop offset="0" stop-color="{ACC}" stop-opacity=".42"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/></radialGradient></defs>
 <rect width="512" height="512" rx="{redondo}" fill="url(#f)"/><circle cx="256" cy="256" r="250" fill="url(#b)"/>
-<g transform="translate(256 262) scale({escala})">{emblema()}</g></svg>"""
+<defs>{G_ESCUDO}</defs><g transform="translate(256 256) scale({escala})">{escudo()}</g></svg>"""
 
 
 if __name__ == "__main__":
@@ -131,9 +126,9 @@ if __name__ == "__main__":
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -106 208 212"><defs>{G_ESCUDO}</defs>{escudo()}</svg>\n')
     print("icons/emblema.svg")
     for nombre, px, esc, red in [
-        ("icon-192.png", 192, 1.06, 112), ("icon-512.png", 512, 1.06, 112),
-        ("maskable-192.png", 192, 0.86, 0), ("maskable-512.png", 512, 0.86, 0),
-        ("apple-touch-icon.png", 180, 1.0, 0),
+        ("icon-192.png", 192, 2.1, 112), ("icon-512.png", 512, 2.1, 112),
+        ("maskable-192.png", 192, 1.65, 0), ("maskable-512.png", 512, 1.65, 0),
+        ("apple-touch-icon.png", 180, 1.95, 0),
     ]:
         cairosvg.svg2png(bytestring=icono(esc, red).encode(), write_to=os.path.join(aqui, nombre),
                          output_width=px, output_height=px)
