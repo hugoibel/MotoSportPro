@@ -20,7 +20,7 @@ const Premium = {
     } else {
       // Modo demo: sin pasarela configurada todavía
       this.activarDemo();
-      alert('🎉 Premium activado (modo demo). Cuando conectes Stripe, este botón cobrará de verdad.');
+      alert(i18n.t('premium_demo'));
     }
   },
 

@@ -48,6 +48,6 @@ const CONFIG = {
   SISTEMA_UNIDADES: 'imperial',        // 'imperial' (mi, mph, gal, MPG) | 'metric' (km, km/h, L)
 
   // --- GENERAL ---
-  IDIOMA_POR_DEFECTO: 'es',            // se autodetecta del navegador si existe
-  IDIOMAS: ['es', 'en', 'de', 'fr', 'it']
+  IDIOMA_POR_DEFECTO: 'en',            // público principal: EE.UU. (si el móvil está en otro idioma de la lista, se usa ese)
+  IDIOMAS: ['en', 'es', 'de', 'fr', 'it']
 };

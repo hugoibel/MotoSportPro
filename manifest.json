@@ -1,10 +1,10 @@
 {
   "name": "MotoSportPro",
   "short_name": "MotoSport",
-  "description": "Tu copiloto en moto: navegación GPS giro a giro, rutas con curvas, telemetría, clima, gasolineras y SOS por caída.",
+  "description": "Your motorcycle copilot: turn-by-turn GPS, twisty routes, ride telemetry, weather, gas stations and crash SOS.",
   "start_url": "./index.html",
   "scope": "./",
-  "lang": "es",
+  "lang": "en",
   "categories": ["navigation", "travel", "sports"],
   "display": "standalone",
   "orientation": "portrait",

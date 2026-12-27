@@ -27,7 +27,7 @@ const Garage = {
   },
   save(m) {
     try { localStorage.setItem(this.KEY, JSON.stringify(m)); }
-    catch (e) { alert('No se pudo guardar (foto demasiado grande).'); }
+    catch (e) { alert(i18n.t('foto_grande')); }
   },
 
   // consumo para la sección Gasolina (L/100km) o null

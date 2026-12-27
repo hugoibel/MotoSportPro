@@ -1156,14 +1156,20 @@ Object.assign(I18N.it, {
   pt_bateria: "Controlla misure e lato del positivo. Il litio richiede un caricatore per litio."
 });
 
+Object.assign(I18N.es, { premium_demo: "🎉 Premium activado (modo demo).", foto_grande: "No se pudo guardar: la foto es demasiado grande." });
+Object.assign(I18N.en, { premium_demo: "🎉 Premium unlocked (demo mode).", foto_grande: "Could not save: the photo is too large." });
+Object.assign(I18N.de, { premium_demo: "🎉 Premium aktiviert (Demomodus).", foto_grande: "Speichern nicht möglich: Das Foto ist zu groß." });
+Object.assign(I18N.fr, { premium_demo: "🎉 Premium activé (mode démo).", foto_grande: "Enregistrement impossible : la photo est trop lourde." });
+Object.assign(I18N.it, { premium_demo: "🎉 Premium attivato (modalità demo).", foto_grande: "Impossibile salvare: la foto è troppo grande." });
+
 const NOMBRES_IDIOMA = { es: 'Español', en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano' };
 
 const i18n = {
-  lang: 'es',
+  lang: 'en',
 
   init() {
     const guardado = localStorage.getItem('msp_idioma');
-    const nav = (navigator.language || 'es').slice(0, 2);
+    const nav = (navigator.language || 'en').slice(0, 2);
     this.lang = guardado || (CONFIG.IDIOMAS.includes(nav) ? nav : CONFIG.IDIOMA_POR_DEFECTO);
     document.documentElement.lang = this.lang;
   },
@@ -1177,7 +1183,7 @@ const i18n = {
   },
 
   t(clave) {
-    return (I18N[this.lang] && I18N[this.lang][clave]) || I18N.es[clave] || clave;
+    return (I18N[this.lang] && I18N[this.lang][clave]) || I18N.en[clave] || clave;
   },
 
   // Sustituye el texto de todo elemento con data-i18n="clave"
