@@ -11,14 +11,20 @@ const CONFIG = {
   // Si la dejas vacía, la app usa OpenStreetMap gratis automáticamente.
   GOOGLE_MAPS_API_KEY: '',
 
-  // --- AFILIADOS (ganas un % por cada venta de piezas) ---
-  // Amazon Associates: tu "tracking id" (ej. "motosportpro-21")
-  AMAZON_TAG: '',
-  AMAZON_DOMINIO: 'amazon.com',        // amazon.es, amazon.de, etc.
+  // --- AFILIADOS (comisión por cada venta) ---
+  // Estos códigos son públicos (van dentro de los enlaces): no son contraseñas.
+  // RevZilla, red Impact: enlace de seguimiento, ej. 'https://revzilla.sjv.io/c/111/222/333'
+  REVZILLA_IMPACT: '',
 
-  // RevZilla / AvantLink: tu enlace de afiliado base
-  // (RevZilla trabaja con la red AvantLink). Pega aquí tu URL de afiliado.
-  REVZILLA_AFILIADO_BASE: '',
+  // eBay Partner Network: número de campaña de 10 cifras
+  EBAY_CAMPID: '',
+  // true SOLO cuando eBay dé permiso por escrito para usarlo en apps instaladas
+  EBAY_PERMISO_APP: false,
+
+  // Amazon Associates: "tracking id" de EE.UU. (acaba en -20).
+  // En la app instalada no se enseña Amazon: sus normas lo prohíben.
+  AMAZON_TAG: '',
+  AMAZON_DOMINIO: 'amazon.com',
 
   // --- MEMBRESÍA PREMIUM ---
   PRECIO_PREMIUM_MENSUAL: 2.99,

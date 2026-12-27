@@ -11,6 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="MotoSport" />
   <title>MotoSportPro</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -174,7 +175,12 @@
     <section id="view-tienda" class="view scroll">
       <h2 data-i18n="tienda_titulo">Tienda de piezas y equipo</h2>
       <p class="muted" data-i18n="tienda_sub">Las mejores piezas para tu moto.</p>
-      <div id="store-grid" class="shop-grid"></div>
+      <p class="shop-aviso" data-i18n="tienda_comision">Si compras desde estos enlaces, podemos ganar una comisión. A ti no te cuesta más.</p>
+      <p id="store-amazon" class="shop-aviso" lang="en" style="display:none">As an Amazon Associate I earn from qualifying purchases.</p>
+      <button type="button" id="store-moto" class="shop-moto"></button>
+      <div id="store-chips" class="shop-chips"></div>
+      <div id="store-grid" class="shop-lista"></div>
+      <a class="shop-legal" href="legal.html" data-i18n="tienda_legal">Privacidad y comisiones</a>
     </section>
 
     <!-- ===== PREMIUM ===== -->

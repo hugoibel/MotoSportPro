@@ -127,6 +127,8 @@ const Garage = {
     $('m-guardar').addEventListener('click', () => this.guardarDatos());
     cont.querySelectorAll('.mant-item').forEach(el =>
       el.addEventListener('click', () => this.setUltimo(el.dataset.id)));
+    cont.querySelectorAll('.mant-buy').forEach(el =>
+      el.addEventListener('click', e => { e.stopPropagation(); Store.abrirEn(el.dataset.p); }));
   },
 
   _mantHtml(m) {
@@ -152,6 +154,7 @@ const Garage = {
           </div>
           <div class="mant-bar"><div class="mant-fill" style="width:${pct}%"></div></div>
           <div class="mant-sub">${recU.toLocaleString(i18n.lang)} / ${intU.toLocaleString(i18n.lang)} ${u}</div>
+          ${pct >= 70 ? `<button type="button" class="mant-buy" data-p="${it.id}">🛒 ${i18n.t('moto_recambio')}</button>` : ''}
         </div>`;
     }).join('');
   }

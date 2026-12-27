@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <title>MotoSportPro — Privacy &amp; commissions</title>
+  <style>
+    body { margin: 0; background: #090b11; color: #e9edf4; font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 20px 48px; }
+    .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    a { color: #ff8a3a; }
+    .cab a { text-decoration: none; font-weight: 600; padding: 10px 0; }
+    select { font: inherit; font-size: .9rem; color: #e9edf4; background: #1d2433; border: 0; border-radius: 10px; padding: 9px 12px; }
+    h1 { font-size: 1.6rem; line-height: 1.25; margin: 22px 0 6px; }
+    h2 { font-size: 1.08rem; margin: 28px 0 6px; }
+    p { margin: 0 0 12px; color: #b9c1d0; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="cab"><a id="volver" href="./index.html">← Back to the app</a><select id="idioma" aria-label="Language"></select></div>
+  <div id="texto"></div>
+  <p>2026-12-26</p>
+</main>
+<script>
+const T = {
+ "es": {
+  "n": "Español",
+  "t": "Privacidad y comisiones",
+  "v": "← Volver a la app",
+  "s": [
+   [
+    "Comisiones",
+    [
+     "MotoSportPro enlaza a tiendas como RevZilla, eBay y Amazon. Si compras después de pulsar uno de esos enlaces, podemos ganar una comisión. Tú no pagas más por ello.",
+     "Los consejos los escribimos nosotros. Ninguna tienda paga por aparecer ni decide lo que decimos. No vendemos nada: la compra, el envío y las devoluciones los lleva cada tienda."
+    ]
+   ],
+   [
+    "Lo que se queda en tu teléfono",
+    [
+     "Tus rutas, los datos y la foto de tu moto, tus eventos, el contacto de emergencia y los ajustes se guardan solo en tu dispositivo. No tenemos cuentas de usuario ni un servidor con tus datos. Si borras los datos del navegador, se pierden."
+    ]
+   ],
+   [
+    "Lo que sale de tu teléfono",
+    [
+     "Para funcionar, la app envía tu posición, tu destino o lo que buscas a servicios de mapas, rutas, gasolineras y tiempo: OpenStreetMap, OpenFreeMap, Photon, Nominatim, Valhalla, OSRM, Overpass y Open-Meteo. También carga archivos de GitHub, unpkg y Google Fonts. Como en cualquier web, esos servicios ven tu dirección IP.",
+     "No usamos publicidad ni programas de seguimiento propios."
+    ]
+   ],
+   [
+    "Cuando pulsas una tienda",
+    [
+     "El enlace lleva un código nuestro y el tipo de producto. En eBay y Amazon, la búsqueda puede incluir la marca, el modelo y el año de tu moto. Desde ahí se aplican las normas de esa tienda y de su red de afiliados, que pueden usar cookies para saber que llegaste desde aquí."
+    ]
+   ],
+   [
+    "Contacto",
+    [
+     "Escríbenos en"
+    ]
+   ]
+  ]
+ },
+ "en": {
+  "n": "English",
+  "t": "Privacy & commissions",
+  "v": "← Back to the app",
+  "s": [
+   [
+    "Commissions",
+    [
+     "MotoSportPro links to stores such as RevZilla, eBay and Amazon. If you buy after tapping one of those links, we may earn a commission. You do not pay more because of it.",
+     "We write the tips ourselves. No store pays to be listed or decides what we say. We do not sell anything: purchase, shipping and returns are handled by each store."
+    ]
+   ],
+   [
+    "What stays on your phone",
+    [
+     "Your rides, your bike details and photo, your events, your emergency contact and your settings are stored only on your device. We have no user accounts and no server holding your data. If you clear your browser data, they are lost."
+    ]
+   ],
+   [
+    "What leaves your phone",
+    [
+     "To work, the app sends your position, destination or search to map, routing, gas station and weather services: OpenStreetMap, OpenFreeMap, Photon, Nominatim, Valhalla, OSRM, Overpass and Open-Meteo. It also loads files from GitHub, unpkg and Google Fonts. As with any website, those services can see your IP address.",
+     "We run no ads and no tracking software of our own."
+    ]
+   ],
+   [
+    "When you tap a store",
+    [
+     "The link carries our code and the product type. On eBay and Amazon the search may include your bike’s make, model and year. From there, the policies of that store and its affiliate network apply, and they may use cookies to know you came from here."
+    ]
+   ],
+   [
+    "Contact",
+    [
+     "Write to us at"
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "n": "Deutsch",
+  "t": "Datenschutz und Provisionen",
+  "v": "← Zurück zur App",
+  "s": [
+   [
+    "Provisionen",
+    [
+     "MotoSportPro verlinkt auf Shops wie RevZilla, eBay und Amazon. Wenn du nach dem Antippen eines solchen Links etwas kaufst, erhalten wir eventuell eine Provision. Du zahlst dadurch nicht mehr.",
+     "Die Tipps schreiben wir selbst. Kein Shop bezahlt für einen Platz oder bestimmt, was wir sagen. Wir verkaufen nichts: Kauf, Versand und Rückgabe regelt der jeweilige Shop."
+    ]
+   ],
+   [
+    "Was auf deinem Handy bleibt",
+    [
+     "Deine Fahrten, Daten und Foto deines Motorrads, deine Events, dein Notfallkontakt und die Einstellungen werden nur auf deinem Gerät gespeichert. Es gibt keine Benutzerkonten und keinen Server mit deinen Daten. Löschst du die Browserdaten, sind sie weg."
+    ]
+   ],
+   [
+    "Was dein Handy verlässt",
+    [
+     "Damit die App funktioniert, sendet sie Position, Ziel oder Suche an Karten-, Routen-, Tankstellen- und Wetterdienste: OpenStreetMap, OpenFreeMap, Photon, Nominatim, Valhalla, OSRM, Overpass und Open-Meteo. Außerdem lädt sie Dateien von GitHub, unpkg und Google Fonts. Wie bei jeder Website sehen diese Dienste deine IP-Adresse.",
+     "Wir nutzen keine Werbung und keine eigene Tracking-Software."
+    ]
+   ],
+   [
+    "Wenn du einen Shop antippst",
+    [
+     "Der Link enthält unseren Code und die Produktart. Bei eBay und Amazon kann die Suche Marke, Modell und Baujahr deines Motorrads enthalten. Ab dann gelten die Regeln des Shops und seines Partnernetzwerks, die Cookies nutzen können, um zu erkennen, dass du von hier kommst."
+    ]
+   ],
+   [
+    "Kontakt",
+    [
+     "Schreib uns unter"
+    ]
+   ]
+  ]
+ },
+ "fr": {
+  "n": "Français",
+  "t": "Confidentialité et commissions",
+  "v": "← Retour à l’application",
+  "s": [
+   [
+    "Commissions",
+    [
+     "MotoSportPro renvoie vers des boutiques comme RevZilla, eBay et Amazon. Si vous achetez après avoir touché l’un de ces liens, nous pouvons toucher une commission. Vous ne payez pas plus cher.",
+     "Nous rédigeons nous-mêmes les conseils. Aucune boutique ne paie pour apparaître ni ne décide de ce que nous disons. Nous ne vendons rien : l’achat, la livraison et les retours dépendent de chaque boutique."
+    ]
+   ],
+   [
+    "Ce qui reste sur votre téléphone",
+    [
+     "Vos trajets, les données et la photo de votre moto, vos événements, votre contact d’urgence et vos réglages sont enregistrés uniquement sur votre appareil. Il n’y a ni compte utilisateur ni serveur contenant vos données. Si vous effacez les données du navigateur, elles sont perdues."
+    ]
+   ],
+   [
+    "Ce qui quitte votre téléphone",
+    [
+     "Pour fonctionner, l’application envoie votre position, votre destination ou votre recherche à des services de cartes, d’itinéraires, de stations-service et de météo : OpenStreetMap, OpenFreeMap, Photon, Nominatim, Valhalla, OSRM, Overpass et Open-Meteo. Elle charge aussi des fichiers depuis GitHub, unpkg et Google Fonts. Comme pour tout site, ces services voient votre adresse IP.",
+     "Nous n’utilisons ni publicité ni logiciel de suivi propre."
+    ]
+   ],
+   [
+    "Quand vous touchez une boutique",
+    [
+     "Le lien contient notre code et le type de produit. Sur eBay et Amazon, la recherche peut inclure la marque, le modèle et l’année de votre moto. Ensuite, les règles de cette boutique et de son réseau d’affiliation s’appliquent ; ils peuvent utiliser des cookies pour savoir que vous venez d’ici."
+    ]
+   ],
+   [
+    "Contact",
+    [
+     "Écrivez-nous sur"
+    ]
+   ]
+  ]
+ },
+ "it": {
+  "n": "Italiano",
+  "t": "Privacy e commissioni",
+  "v": "← Torna all’app",
+  "s": [
+   [
+    "Commissioni",
+    [
+     "MotoSportPro rimanda a negozi come RevZilla, eBay e Amazon. Se acquisti dopo aver toccato uno di questi link, potremmo ricevere una commissione. Tu non paghi di più.",
+     "I consigli li scriviamo noi. Nessun negozio paga per comparire né decide cosa diciamo. Non vendiamo nulla: acquisto, spedizione e resi sono gestiti da ciascun negozio."
+    ]
+   ],
+   [
+    "Cosa resta sul tuo telefono",
+    [
+     "I tuoi percorsi, i dati e la foto della moto, i tuoi eventi, il contatto di emergenza e le impostazioni sono salvati solo sul tuo dispositivo. Non abbiamo account utente né un server con i tuoi dati. Se cancelli i dati del browser, vanno persi."
+    ]
+   ],
+   [
+    "Cosa esce dal tuo telefono",
+    [
+     "Per funzionare, l’app invia la posizione, la destinazione o la ricerca a servizi di mappe, percorsi, distributori e meteo: OpenStreetMap, OpenFreeMap, Photon, Nominatim, Valhalla, OSRM, Overpass e Open-Meteo. Carica anche file da GitHub, unpkg e Google Fonts. Come per ogni sito, questi servizi vedono il tuo indirizzo IP.",
+     "Non usiamo pubblicità né software di tracciamento nostri."
+    ]
+   ],
+   [
+    "Quando tocchi un negozio",
+    [
+     "Il link contiene il nostro codice e il tipo di prodotto. Su eBay e Amazon la ricerca può includere marca, modello e anno della tua moto. Da lì valgono le regole del negozio e della sua rete di affiliazione, che possono usare cookie per sapere che arrivi da qui."
+    ]
+   ],
+   [
+    "Contatti",
+    [
+     "Scrivici su"
+    ]
+   ]
+  ]
+ }
+};
+const CONTACTO = 'https://github.com/hugoibel/MotoSportPro/issues';
+function pinta(l) {
+  const d = T[l], c = document.getElementById('texto');
+  document.documentElement.lang = l; document.title = 'MotoSportPro — ' + d.t;
+  document.getElementById('volver').textContent = d.v;
+  c.textContent = '';
+  const el = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; c.appendChild(e); return e; };
+  el('h1', d.t);
+  d.s.forEach(([h, ps], i) => {
+    el('h2', h);
+    ps.forEach(p => {
+      const e = el('p', p);
+      if (i === d.s.length - 1) { const a = document.createElement('a'); a.href = CONTACTO; a.textContent = 'github.com/hugoibel/MotoSportPro'; e.append(' ', a, '.'); }
+    });
+  });
+}
+let l = localStorage.getItem('msp_idioma') || (navigator.language || 'en').slice(0, 2);
+if (!T[l]) l = 'en';
+const s = document.getElementById('idioma');
+Object.keys(T).forEach(k => s.add(new Option(T[k].n, k, false, k === l)));
+s.addEventListener('change', () => { localStorage.setItem('msp_idioma', s.value); pinta(s.value); });
+pinta(l);
+</script>
+</body>
+</html>

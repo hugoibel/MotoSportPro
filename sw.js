@@ -1,7 +1,7 @@
 // Service Worker — cachea la app para que funcione sin conexión.
 // Desde v16 también guarda los trozos de mapa que vas viendo (caché
 // msp-tiles), así el mapa de tus zonas funciona sin internet.
-const CACHE = 'motosportpro-v30';
+const CACHE = 'motosportpro-v31';
 const TILES = 'msp-tiles';
 const TILES_MAX = 3000;   // tope de trozos guardados
 const ASSETS = [
@@ -33,26 +33,11 @@ const ASSETS = [
   './js/install.js',
   './js/pista.js',
   './js/app.js',
+  './legal.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './img/casco.jpg',
-  './img/chaqueta.jpg',
-  './img/guantes.jpg',
-  './img/botas.jpg',
-  './img/aceite.jpg',
-  './img/cadena.jpg',
-  './img/soporte.jpg',
-  './img/camara.jpg',
-  './img/casco.svg',
-  './img/chaqueta.svg',
-  './img/guantes.svg',
-  './img/botas.svg',
-  './img/aceite.svg',
-  './img/cadena.svg',
-  './img/soporte.svg',
-  './img/camara.svg',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
 ];

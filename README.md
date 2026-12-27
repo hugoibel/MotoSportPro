@@ -15,7 +15,7 @@ App (PWA) para motoristas, pensada para **monetizar**. Funciona en **PC** y **m�
 - ⛽ Gasolina: calcula litros y coste según el consumo de **tu** moto y la distancia; busca **gasolineras cercanas reales** (OpenStreetMap + tu GPS) con "cómo llegar".
 - 🏍️ Mi Moto: ficha de la moto con **foto**, datos (marca, modelo, consumo, depósito, km) y **desgaste por mantenimiento** (aceite, cadena, neumáticos…) con barras de aviso.
 - 📅 Eventos: organiza quedadas de club (nombre, lugar, fecha, hora) y compártelas.
-- 🛒 Tienda: piezas y equipo con enlaces de **afiliado** (Amazon + RevZilla) → comisión por venta.
+- 🛒 Tienda: piezas y equipo con enlaces de **afiliado** (RevZilla, eBay y Amazon) → comisión por venta.
 - 👑 Premium: membresía mensual ($2.99) con paywall listo para Stripe.
 
 ## ⚙️ Activar la monetización — qué tienes que conseguir tú
@@ -26,7 +26,8 @@ Edita `js/config.js` y rellena estas claves (la app funciona en modo demo sin el
 |---|---|---|
 | `GOOGLE_MAPS_API_KEY` | Google Cloud → Maps JavaScript API (tiene capa gratis) | Mapa de Google. Sin clave usa OpenStreetMap gratis. |
 | `AMAZON_TAG` | Amazon Associates (programa de afiliados) | Comisión por compras en Amazon |
-| `REVZILLA_AFILIADO_BASE` | RevZilla vía red **AvantLink** | Comisión por compras en RevZilla |
+| `REVZILLA_IMPACT` | RevZilla vía red **Impact** | Comisión por compras en RevZilla |
+| `EBAY_CAMPID` | eBay Partner Network (nº de campaña) | Comisión por compras en eBay |
 | `STRIPE_PAYMENT_LINK` | Stripe → Payment Link de 2.99/mes | Cobrar la membresía Premium |
 | `PAIS` / `PRECIO_COMBUSTIBLE` | Tu país y precio por litro | Cálculo de gasolina. Precio en vivo necesita la fuente oficial de tu país. |
 
@@ -105,5 +106,5 @@ Inspirado en lo más valorado de las apps líderes, para añadir por fases:
 ## Cómo se gana dinero
 
 1. **Membresía Premium** ($2.99/mes vía Stripe) que desbloquea las funciones marcadas arriba.
-2. **Comisión de afiliado** por cada pieza/equipo comprado desde la Tienda (Amazon + RevZilla).
+2. **Comisión de afiliado** por cada pieza/equipo comprado desde la Tienda (RevZilla, eBay, Amazon).
 3. (Futuro) Anuncios para usuarios gratuitos / packs de rutas premium.
