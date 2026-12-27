@@ -22,23 +22,54 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- ===== ENTRADA: la moto enciende los faros y el cuentavueltas sube =====
+  <!-- ===== ENTRADA: una custom y una deportiva ruedan de noche por un túnel =====
        Va en línea (sin esperar a ningún archivo) para pintarse al instante.
-       El dibujo sale de: gen_iconos.py (opción "emblema") -->
+       El dibujo sale de: gen_iconos.py (opción "entrada") -->
   <div id="intro" aria-hidden="true">
+    <canvas id="intro-tunel" class="in-tunel"></canvas>
     <div class="in-escena">
-      <svg class="in-emblema" viewBox="-230 -222 460 440">
+      <svg class="in-emblema" viewBox="-262 -256 524 446">
 <defs>
 <linearGradient id="gCarena" x1="0" y1="-160" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8a3a"/><stop offset=".55" stop-color="#ff5c2a"/><stop offset="1" stop-color="#b92f0c"/></linearGradient>
 <linearGradient id="gCupula" x1="0" y1="-160" x2="0" y2="-50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9b8d4"/><stop offset="1" stop-color="#1b2232"/></linearGradient>
 <linearGradient id="gArco" x1="-200" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46526a"/><stop offset=".55" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ff3b2a"/></linearGradient>
 <radialGradient id="gHalo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe3cf" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gPintura" x1="0" y1="-90" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46536f"/><stop offset=".5" stop-color="#1c2333"/><stop offset="1" stop-color="#0d111a"/></linearGradient>
+<linearGradient id="gCromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#8d99ae"/><stop offset=".55" stop-color="#5b667c"/><stop offset="1" stop-color="#e6ecf6"/></linearGradient>
 </defs>
-<path class="in-pista" d="M-167.9 117.6A205 205 0 1 1 167.9 117.6" fill="none" stroke="#1d2433" stroke-width="16" stroke-linecap="round"/>
-<path class="in-arco" d="M-167.9 117.6A205 205 0 1 1 167.9 117.6" pathLength="100" fill="none" stroke="url(#gArco)" stroke-width="16" stroke-linecap="round"/>
-<g class="in-moto">
+<path class="in-pista" d="M-203.1 142.2A248 248 0 1 1 203.1 142.2" fill="none" stroke="#1d2433" stroke-width="14" stroke-linecap="round"/>
+<path class="in-arco" d="M-203.1 142.2A248 248 0 1 1 203.1 142.2" pathLength="100" fill="none" stroke="url(#gArco)" stroke-width="14" stroke-linecap="round"/>
+<g class="in-izq" transform="translate(-116 34) scale(.76)"><g class="in-marcha"><g class="in-moto">
+<rect x="-33" y="44" width="66" height="158" rx="29" fill="#05070b" stroke="#3a4459" stroke-width="4"/>
+<path class="in-rueda" d="M0 74V190" stroke="#3a4459" stroke-width="5" stroke-dasharray="12 9"/>
+<g><path d="M58 44 H106 Q124 46 124 66 V112 Q122 132 104 132 H66Z" fill="#1a2030" stroke="#55617a" stroke-width="3"/>
+<path d="M34 58 H84 V104 H34Z" fill="#8d99ae"/><path d="M34 68H86M34 80H86M34 92H86" stroke="#2b3447" stroke-width="5"/>
+<path d="M36 112 H96 Q112 114 106 132 Q98 156 48 158" fill="none" stroke="#dfe6f2" stroke-width="7"/>
+<path d="M84-52 L146-34 L143-22 L82-34Z" fill="#2b3447"/>
+<path d="M108-50 L122-104" stroke="#aeb9cc" stroke-width="6"/>
+<ellipse cx="126" cy="-114" rx="27" ry="16" fill="#dfe6f2"/><ellipse cx="126" cy="-114" rx="20" ry="10" fill="#7c889e"/>
+<path d="M32 30 H48 V172 H32Z" fill="url(#gCromo)"/>
+<path d="M30 36 H76" stroke="#aeb9cc" stroke-width="7"/>
+<circle cx="104" cy="26" r="9" fill="#ff8a3a"/></g><g transform="scale(-1 1)"><path d="M58 44 H106 Q124 46 124 66 V112 Q122 132 104 132 H66Z" fill="#1a2030" stroke="#55617a" stroke-width="3"/>
+<path d="M34 58 H84 V104 H34Z" fill="#8d99ae"/><path d="M34 68H86M34 80H86M34 92H86" stroke="#2b3447" stroke-width="5"/>
+<path d="M36 112 H96 Q112 114 106 132 Q98 156 48 158" fill="none" stroke="#dfe6f2" stroke-width="7"/>
+<path d="M84-52 L146-34 L143-22 L82-34Z" fill="#2b3447"/>
+<path d="M108-50 L122-104" stroke="#aeb9cc" stroke-width="6"/>
+<ellipse cx="126" cy="-114" rx="27" ry="16" fill="#dfe6f2"/><ellipse cx="126" cy="-114" rx="20" ry="10" fill="#7c889e"/>
+<path d="M32 30 H48 V172 H32Z" fill="url(#gCromo)"/>
+<path d="M30 36 H76" stroke="#aeb9cc" stroke-width="7"/>
+<circle cx="104" cy="26" r="9" fill="#ff8a3a"/></g>
+<path d="M-41 136C-41 62 41 62 41 136L33 142C30 104-30 104-33 142Z" fill="url(#gPintura)" stroke="#9aa6bd" stroke-width="3"/>
+<path d="M-72-72C-62-122-34-138 0-138C34-138 62-122 72-72Z" fill="url(#gCupula)" opacity=".85"/>
+<path d="M0-80C40-88 78-84 102-68C124-54 134-32 130-6C112-18 100-10 88 8C72 32 44 44 0 44C-44 44-72 32-88 8C-100-10-112-18-130-6C-134-32-124-54-102-68C-78-84-40-88 0-80Z" fill="url(#gPintura)" stroke="#9aa6bd" stroke-width="3"/>
+<path d="M-108-46C-70-66-36-66 0-62C36-66 70-66 108-46" fill="none" stroke="#ff5c2a" stroke-width="5" stroke-linecap="round"/>
+<circle cy="-8" r="40" fill="url(#gCromo)"/><circle cy="-8" r="31" fill="#0b0e15"/>
+<g><circle cx="74" cy="34" r="17" fill="url(#gCromo)"/><circle cx="74" cy="34" r="12" fill="#0b0e15"/></g><g transform="scale(-1 1)"><circle cx="74" cy="34" r="17" fill="url(#gCromo)"/><circle cx="74" cy="34" r="12" fill="#0b0e15"/></g>
+</g>
+<g class="in-luz"><circle cy="-8" r="29" fill="#fff"/><circle cy="-8" r="84" fill="url(#gHalo)"/><g><circle cx="74" cy="34" r="12" fill="#fff"/><circle cx="74" cy="34" r="38" fill="url(#gHalo)"/></g><g transform="scale(-1 1)"><circle cx="74" cy="34" r="12" fill="#fff"/><circle cx="74" cy="34" r="38" fill="url(#gHalo)"/></g></g></g></g>
+<g class="in-der" transform="translate(118 34) scale(.76)"><g class="in-marcha"><g class="in-moto">
 <rect x="-25" y="52" width="50" height="150" rx="24" fill="#05070b" stroke="#3a4459" stroke-width="4"/>
-<path d="M0 74V190" stroke="#3a4459" stroke-width="4" stroke-dasharray="12 9"/>
+<path class="in-rueda" d="M0 74V190" stroke="#3a4459" stroke-width="4" stroke-dasharray="12 9"/>
 <g><path d="M58-72 L132-60 L136-48 L60-52Z" fill="#2b3447"/>
 <path d="M60-84 L100-110 L106-101 L66-72Z" fill="#2b3447"/>
 <path d="M95-117 Q98-125 107-126 L142-129 Q151-129 149-120 L145-106 Q142-98 133-97 L107-94 Q98-94 96-102Z" fill="#dfe6f2"/>
@@ -58,7 +89,7 @@
 <path d="M0-160C34-160 50-124 57-80L0-60L-57-80C-50-124-34-160 0-160Z" fill="url(#gCupula)"/>
 <path d="M-36 98Q0 62 36 98L28 122Q0 98-28 122Z" fill="#ff5c2a"/>
 </g>
-<g class="in-luz"><g><path d="M26 5 L104-32 L107-13 L82 9 L42 15Z" fill="#fff"/><ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/></g><g transform="scale(-1 1)"><path d="M26 5 L104-32 L107-13 L82 9 L42 15Z" fill="#fff"/><ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/></g></g>
+<g class="in-luz"><g><path d="M26 5 L104-32 L107-13 L82 9 L42 15Z" fill="#fff"/><ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/></g><g transform="scale(-1 1)"><path d="M26 5 L104-32 L107-13 L82 9 L42 15Z" fill="#fff"/><ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/></g></g></g></g>
       </svg>
       <div class="in-suelo"></div>
     </div>
@@ -101,6 +132,72 @@
       if (lemas[lang]) document.getElementById('intro-lema').textContent = lemas[lang];
       var mio = document.querySelector('#intro-familia [lang="' + lang + '"]');
       if (mio) mio.className = 'mio';
+
+      // --- Túnel en perspectiva. Las motos vienen hacia nosotros, así que las luces
+      // entran por los bordes y se alejan hacia el fondo, detrás de ellas. ---
+      var cv = document.getElementById('intro-tunel'), c = cv.getContext('2d');
+      var W, H, cx, cy, f, SUELO = 0.62, FONDO = 15, CERCA = 0.45;
+      var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function medir() {
+        var k = Math.min(2, window.devicePixelRatio || 1), e = el.querySelector('.in-escena');
+        W = el.clientWidth; H = el.clientHeight;
+        cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0);
+        cx = e.offsetLeft + e.offsetWidth / 2; cy = e.offsetTop + e.offsetHeight * 0.52;
+        f = e.offsetWidth * 0.98;
+      }
+      function P(x, y, z) { return [cx + f * x / z, cy + f * y / z]; }
+      function cara(pts, color) {
+        c.fillStyle = color; c.beginPath();
+        pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); });
+        c.fill();
+      }
+      function boca(z) {                     // silueta del túnel a una distancia z
+        var r = f / z, y = cy + SUELO * r;
+        c.beginPath(); c.moveTo(cx - r, y); c.lineTo(cx - r, cy);
+        c.arc(cx, cy, r, Math.PI, 0); c.lineTo(cx + r, y);
+      }
+      function luzTecho(a, z, z2, ancho, color) {
+        var a1 = a - ancho, a2 = a + ancho;
+        cara([P(Math.sin(a1), -Math.cos(a1), z), P(Math.sin(a2), -Math.cos(a2), z),
+          P(Math.sin(a2), -Math.cos(a2), z2), P(Math.sin(a1), -Math.cos(a1), z2)], color);
+      }
+      function pintar(av) {
+        var i, z, z2, b, s, g = c.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.75);
+        g.addColorStop(0, '#05070d'); g.addColorStop(0.16, '#141b2c'); g.addColorStop(0.5, '#1c2539'); g.addColorStop(1, '#0c101a');
+        c.globalCompositeOperation = 'source-over';
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        cara([P(-1, SUELO, CERCA / 2), P(1, SUELO, CERCA / 2), P(1, SUELO, FONDO), P(-1, SUELO, FONDO)], '#0a0d15');
+        c.globalCompositeOperation = 'lighter';
+        for (i = 0; i < FONDO; i++) {
+          z = CERCA + (i + av) % FONDO; z2 = z + 0.5;
+          b = Math.min(1, (z - CERCA) * 2.5) * Math.pow(1 - z / (FONDO + 1), 1.6);   // niebla y entrada suave
+          if (b <= 0) continue;
+          c.strokeStyle = 'rgba(120,145,195,' + 0.2 * b + ')'; c.lineWidth = Math.max(0.6, 5 / z); boca(z); c.stroke();
+          cara([P(-0.025, SUELO, z), P(0.025, SUELO, z), P(0.025, SUELO, z2), P(-0.025, SUELO, z2)], 'rgba(230,236,250,' + 0.75 * b + ')');   // raya central
+          for (s = -1; s <= 1; s += 2) {
+            var m = P(s * 0.58, -0.81, z + 0.2), r = 0.55 * f / z, h = c.createRadialGradient(m[0], m[1], 0, m[0], m[1], r);
+            h.addColorStop(0, 'rgba(255,140,70,' + 0.42 * b + ')'); h.addColorStop(1, 'rgba(255,110,40,0)');
+            c.fillStyle = h; c.fillRect(m[0] - r, m[1] - r, 2 * r, 2 * r);
+            luzTecho(s * 0.62, z, z2, 0.045, 'rgba(255,226,196,' + b + ')');
+            // reflejo en el asfalto, borde de la calzada y captafaros de la pared
+            cara([P(s * 0.5, SUELO, z), P(s * 0.74, SUELO, z), P(s * 0.74, SUELO, z2), P(s * 0.5, SUELO, z2)], 'rgba(255,130,60,' + 0.14 * b + ')');
+            cara([P(s * 0.86, SUELO, z), P(s * 0.89, SUELO, z), P(s * 0.89, SUELO, z + 1), P(s * 0.86, SUELO, z + 1)], 'rgba(220,228,245,' + 0.4 * b + ')');
+            cara([P(s, 0.4, z), P(s, 0.45, z), P(s, 0.45, z + 0.18), P(s, 0.4, z + 0.18)], 'rgba(255,60,50,' + 0.9 * b + ')');
+          }
+        }
+        c.globalCompositeOperation = 'source-over';
+      }
+      function rodar() {
+        if (!el.isConnected) return;
+        var t = (Date.now() - t0) / 1000;
+        pintar(quieto ? 0.3 : 2.6 * (t < 1 ? t * t / 2 : t - 0.5));   // acelera y se mantiene
+        if (!quieto) requestAnimationFrame(rodar);
+      }
+      if (c) {
+        medir(); rodar();
+        window.addEventListener('resize', function () { if (el.isConnected) { medir(); if (quieto) rodar(); } });
+      }
+
       var fuera = false;
       function salir() {
         if (fuera) return;

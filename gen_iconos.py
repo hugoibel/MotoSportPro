@@ -1,11 +1,11 @@
 """Genera el emblema y los iconos de MotoSportPro.
 Diseño: deportiva vista de frente, con los faros encendidos, dentro del arco de
-un cuentavueltas que llega a la zona roja. El mismo emblema se usa en la
-pantalla de entrada (index.html, bloque #intro).
+un cuentavueltas que llega a la zona roja. En la pantalla de entrada
+(index.html, bloque #intro) la acompaña una custom clásica.
 
 Necesita:  pip install cairosvg
 Ejecutar:  python gen_iconos.py            -> escribe icons/
-           python gen_iconos.py --emblema  -> imprime el SVG para index.html
+           python gen_iconos.py --entrada  -> imprime el SVG para index.html
 """
 import math, os, sys
 
@@ -16,6 +16,8 @@ DEFS = """<defs>
 <linearGradient id="gCupula" x1="0" y1="-160" x2="0" y2="-50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9b8d4"/><stop offset="1" stop-color="#1b2232"/></linearGradient>
 <linearGradient id="gArco" x1="-200" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46526a"/><stop offset=".55" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ff3b2a"/></linearGradient>
 <radialGradient id="gHalo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe3cf" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+<linearGradient id="gPintura" x1="0" y1="-90" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46536f"/><stop offset=".5" stop-color="#1c2333"/><stop offset="1" stop-color="#0d111a"/></linearGradient>
+<linearGradient id="gCromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#8d99ae"/><stop offset=".55" stop-color="#5b667c"/><stop offset="1" stop-color="#e6ecf6"/></linearGradient>
 </defs>"""
 
 # Media moto (lado derecho); el otro lado es el mismo dibujo reflejado.
@@ -40,20 +42,63 @@ def arco(r, a0, a1):
     return f"M{x0:.1f} {y0:.1f}A{r} {r} 0 {int(a1 - a0 > 180)} 1 {x1:.1f} {y1:.1f}"
 
 
-def emblema():
-    d = arco(205, 145, 395)
-    return f"""{DEFS}
-<path class="in-pista" d="{d}" fill="none" stroke="#1d2433" stroke-width="16" stroke-linecap="round"/>
-<path class="in-arco" d="{d}" pathLength="100" fill="none" stroke="url(#gArco)" stroke-width="16" stroke-linecap="round"/>
-<g class="in-moto">
+def deportiva():
+    return f"""<g class="in-marcha"><g class="in-moto">
 <rect x="-25" y="52" width="50" height="150" rx="24" fill="#05070b" stroke="#3a4459" stroke-width="4"/>
-<path d="M0 74V190" stroke="#3a4459" stroke-width="4" stroke-dasharray="12 9"/>
+<path class="in-rueda" d="M0 74V190" stroke="#3a4459" stroke-width="4" stroke-dasharray="12 9"/>
 {par(MITAD)}
 <path d="M0-62 L56-82 L66-76 L30-28 L0-18 L-30-28 L-66-76 L-56-82Z" fill="#fff" opacity=".2"/>
 <path d="M0-160C34-160 50-124 57-80L0-60L-57-80C-50-124-34-160 0-160Z" fill="url(#gCupula)"/>
 <path d="M-36 98Q0 62 36 98L28 122Q0 98-28 122Z" fill="{ACC}"/>
 </g>
-<g class="in-luz">{par(LUZ + '<ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/>')}</g>"""
+<g class="in-luz">{par(LUZ + '<ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/>')}</g></g>"""
+
+
+# Custom clásica (estilo Harley, sin logotipos): mitad derecha
+CUSTOM = """<path d="M58 44 H106 Q124 46 124 66 V112 Q122 132 104 132 H66Z" fill="#1a2030" stroke="#55617a" stroke-width="3"/>
+<path d="M34 58 H84 V104 H34Z" fill="#8d99ae"/><path d="M34 68H86M34 80H86M34 92H86" stroke="#2b3447" stroke-width="5"/>
+<path d="M36 112 H96 Q112 114 106 132 Q98 156 48 158" fill="none" stroke="#dfe6f2" stroke-width="7"/>
+<path d="M84-52 L146-34 L143-22 L82-34Z" fill="#2b3447"/>
+<path d="M108-50 L122-104" stroke="#aeb9cc" stroke-width="6"/>
+<ellipse cx="126" cy="-114" rx="27" ry="16" fill="#dfe6f2"/><ellipse cx="126" cy="-114" rx="20" ry="10" fill="#7c889e"/>
+<path d="M32 30 H48 V172 H32Z" fill="url(#gCromo)"/>
+<path d="M30 36 H76" stroke="#aeb9cc" stroke-width="7"/>
+<circle cx="104" cy="26" r="9" fill="#ff8a3a"/>"""
+CUSTOM_LUZ = '<circle cx="74" cy="34" r="12" fill="#fff"/><circle cx="74" cy="34" r="38" fill="url(#gHalo)"/>'
+
+
+def custom():
+    return f"""<g class="in-marcha"><g class="in-moto">
+<rect x="-33" y="44" width="66" height="158" rx="29" fill="#05070b" stroke="#3a4459" stroke-width="4"/>
+<path class="in-rueda" d="M0 74V190" stroke="#3a4459" stroke-width="5" stroke-dasharray="12 9"/>
+{par(CUSTOM)}
+<path d="M-41 136C-41 62 41 62 41 136L33 142C30 104-30 104-33 142Z" fill="url(#gPintura)" stroke="#9aa6bd" stroke-width="3"/>
+<path d="M-72-72C-62-122-34-138 0-138C34-138 62-122 72-72Z" fill="url(#gCupula)" opacity=".85"/>
+<path d="M0-80C40-88 78-84 102-68C124-54 134-32 130-6C112-18 100-10 88 8C72 32 44 44 0 44C-44 44-72 32-88 8C-100-10-112-18-130-6C-134-32-124-54-102-68C-78-84-40-88 0-80Z" fill="url(#gPintura)" stroke="#9aa6bd" stroke-width="3"/>
+<path d="M-108-46C-70-66-36-66 0-62C36-66 70-66 108-46" fill="none" stroke="{ACC}" stroke-width="5" stroke-linecap="round"/>
+<circle cy="-8" r="40" fill="url(#gCromo)"/><circle cy="-8" r="31" fill="#0b0e15"/>
+{par('<circle cx="74" cy="34" r="17" fill="url(#gCromo)"/><circle cx="74" cy="34" r="12" fill="#0b0e15"/>')}
+</g>
+<g class="in-luz"><circle cy="-8" r="29" fill="#fff"/><circle cy="-8" r="84" fill="url(#gHalo)"/>{par(CUSTOM_LUZ)}</g></g>"""
+
+
+def cuentavueltas(r):
+    d = arco(r, 145, 395)
+    return f"""<path class="in-pista" d="{d}" fill="none" stroke="#1d2433" stroke-width="14" stroke-linecap="round"/>
+<path class="in-arco" d="{d}" pathLength="100" fill="none" stroke="url(#gArco)" stroke-width="14" stroke-linecap="round"/>"""
+
+
+def emblema():
+    """Emblema del icono: la deportiva sola, que se lee bien en pequeño."""
+    return DEFS + cuentavueltas(205) + deportiva()
+
+
+def entrada():
+    """Dibujo de la pantalla de entrada: la custom y la deportiva, juntas."""
+    return f"""{DEFS}
+{cuentavueltas(248)}
+<g class="in-izq" transform="translate(-116 34) scale(.76)">{custom()}</g>
+<g class="in-der" transform="translate(118 34) scale(.76)">{deportiva()}</g>"""
 
 
 def icono(escala, redondo=0):
@@ -66,8 +111,8 @@ def icono(escala, redondo=0):
 
 
 if __name__ == "__main__":
-    if "--emblema" in sys.argv:
-        print(emblema())
+    if "--entrada" in sys.argv:
+        print(entrada())
         sys.exit()
     import cairosvg
     aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
