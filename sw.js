@@ -1,7 +1,7 @@
 // Service Worker — cachea la app para que funcione sin conexión.
 // Desde v16 también guarda los trozos de mapa que vas viendo (caché
 // msp-tiles), así el mapa de tus zonas funciona sin internet.
-const CACHE = 'kinroar-v37';
+const CACHE = 'kinroar-v38';
 const TILES = 'msp-tiles';
 const TILES_MAX = 3000;   // tope de trozos guardados
 const ASSETS = [

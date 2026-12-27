@@ -1813,6 +1813,11 @@ body.driving .btn-pista, body.driving .rec-pill { background: rgba(12, 16, 25, 0
 .in-escena { z-index: 2; position: relative; width: min(90vw, 46vh, 440px); transition: transform 0.45s cubic-bezier(0.6, 0, 0.9, 0.4); }
 .in-emblema { display: block; position: relative; z-index: 1; width: 100%; overflow: visible; }
 .in-moto { animation: inMoto 0.7s 0.05s both cubic-bezier(0.2, 0.8, 0.3, 1); }
+/* Pintura de las motos (la cambia el script de #intro; d = deportiva, h = custom) */
+#intro .d1 { stop-color: var(--d1, #ff8a3a); } #intro .d2 { stop-color: var(--d2, #ff5c2a); } #intro .d3 { stop-color: var(--d3, #b92f0c); }
+#intro .d4 { fill: var(--d4, #8f2409); } #intro .d5 { fill: var(--d2, #ff5c2a); }
+#intro .h1 { stop-color: var(--h1, #46536f); } #intro .h2 { stop-color: var(--h2, #1c2333); } #intro .h3 { stop-color: var(--h3, #0d111a); }
+#intro stop, #intro .d4, #intro .d5 { transition: stop-color 0.25s, fill 0.25s; }
 /* En marcha: se mece un poco y la rueda gira */
 .in-marcha { transform-origin: 0 200px; animation: inMecer 2.6s ease-in-out infinite; }
 .in-der .in-marcha { animation-delay: -1.1s; }

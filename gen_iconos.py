@@ -12,11 +12,11 @@ import math, os, sys
 ACC, ACC2 = "#ff5c2a", "#ff8a3a"
 
 DEFS = """<defs>
-<linearGradient id="gCarena" x1="0" y1="-160" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8a3a"/><stop offset=".55" stop-color="#ff5c2a"/><stop offset="1" stop-color="#b92f0c"/></linearGradient>
+<linearGradient id="gCarena" x1="0" y1="-160" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop class="d1" offset="0" stop-color="#ff8a3a"/><stop class="d2" offset=".55" stop-color="#ff5c2a"/><stop class="d3" offset="1" stop-color="#b92f0c"/></linearGradient>
 <linearGradient id="gCupula" x1="0" y1="-160" x2="0" y2="-50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9b8d4"/><stop offset="1" stop-color="#1b2232"/></linearGradient>
 <linearGradient id="gArco" x1="-200" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46526a"/><stop offset=".55" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ff3b2a"/></linearGradient>
 <radialGradient id="gHalo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe3cf" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
-<linearGradient id="gPintura" x1="0" y1="-90" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#46536f"/><stop offset=".5" stop-color="#1c2333"/><stop offset="1" stop-color="#0d111a"/></linearGradient>
+<linearGradient id="gPintura" x1="0" y1="-90" x2="0" y2="140" gradientUnits="userSpaceOnUse"><stop class="h1" offset="0" stop-color="#46536f"/><stop class="h2" offset=".5" stop-color="#1c2333"/><stop class="h3" offset="1" stop-color="#0d111a"/></linearGradient>
 <linearGradient id="gCromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#8d99ae"/><stop offset=".55" stop-color="#5b667c"/><stop offset="1" stop-color="#e6ecf6"/></linearGradient>
 </defs>"""
 
@@ -25,7 +25,7 @@ MITAD = """<path d="M58-72 L132-60 L136-48 L60-52Z" fill="#2b3447"/>
 <path d="M60-84 L100-110 L106-101 L66-72Z" fill="#2b3447"/>
 <path d="M95-117 Q98-125 107-126 L142-129 Q151-129 149-120 L145-106 Q142-98 133-97 L107-94 Q98-94 96-102Z" fill="#dfe6f2"/>
 <path d="M25 70 H37 V160 H25Z" fill="#c9d2e2"/>
-<path d="M92 18 L122 6 L126 58 L84 138 L50 112Z" fill="#8f2409"/>
+<path d="M92 18 L122 6 L126 58 L84 138 L50 112Z" class="d4" fill="#8f2409"/>
 <path d="M-1-62 L56-82 L108-52 L122 0 L94 56 L52 104 L34 64 L-1 52Z" fill="url(#gCarena)"/>
 <path d="M-1 22 L30 26 L22 48 L-1 52Z" fill="#0b0e15"/>
 <path d="M13 4 L108-42 L114-10 L86 20 L38 25Z" fill="#0b0e15"/>"""
@@ -49,7 +49,7 @@ def deportiva():
 {par(MITAD)}
 <path d="M0-62 L56-82 L66-76 L30-28 L0-18 L-30-28 L-66-76 L-56-82Z" fill="#fff" opacity=".2"/>
 <path d="M0-160C34-160 50-124 57-80L0-60L-57-80C-50-124-34-160 0-160Z" fill="url(#gCupula)"/>
-<path d="M-36 98Q0 62 36 98L28 122Q0 98-28 122Z" fill="{ACC}"/>
+<path d="M-36 98Q0 62 36 98L28 122Q0 98-28 122Z" class="d5" fill="{ACC}"/>
 </g>
 <g class="in-luz">{par(LUZ + '<ellipse cx="70" cy="-6" rx="86" ry="60" fill="url(#gHalo)"/>')}</g></g>"""
 
