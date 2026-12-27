@@ -35,7 +35,7 @@
         </svg>
       </button>
       <button id="btn-unidades" class="unit-btn" title="millas / km">MI</button>
-      <select id="selector-idioma" class="lang-select" aria-label="Idioma"></select>
+      <label class="unit-btn lang-btn"><b id="lang-cod" aria-hidden="true">ES</b><select id="selector-idioma" aria-label="Idioma"></select></label>
       <span id="gps-status" class="gps-badge" title="GPS">GPS ·</span>
     </div>
   </header>
@@ -173,14 +173,20 @@
 
     <!-- ===== TIENDA ===== -->
     <section id="view-tienda" class="view scroll">
-      <h2 data-i18n="tienda_titulo">Tienda de piezas y equipo</h2>
-      <p class="muted" data-i18n="tienda_sub">Las mejores piezas para tu moto.</p>
+      <header class="shop-hero">
+        <img src="img/tienda/portada.webp" width="1280" height="753" alt="" decoding="async" loading="lazy">
+        <div>
+          <h2 data-i18n="tienda_titulo">Tienda de piezas y equipo</h2>
+          <p data-i18n="tienda_sub">Equipo y piezas, con lo que hay que mirar antes de comprar.</p>
+        </div>
+      </header>
+      <div id="store-chips" class="shop-chips"></div>
+      <button type="button" id="store-moto" class="shop-moto"></button>
+      <div id="store-grid"></div>
       <p class="shop-aviso" data-i18n="tienda_comision">Si compras desde estos enlaces, podemos ganar una comisión. A ti no te cuesta más.</p>
       <p id="store-amazon" class="shop-aviso" lang="en" style="display:none">As an Amazon Associate I earn from qualifying purchases.</p>
-      <button type="button" id="store-moto" class="shop-moto"></button>
-      <div id="store-chips" class="shop-chips"></div>
-      <div id="store-grid" class="shop-lista"></div>
       <a class="shop-legal" href="legal.html" data-i18n="tienda_legal">Privacidad y comisiones</a>
+      <dialog id="store-ficha" class="ficha" aria-labelledby="ficha-nombre"></dialog>
     </section>
 
     <!-- ===== PREMIUM ===== -->

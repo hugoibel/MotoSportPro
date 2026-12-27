@@ -1,7 +1,7 @@
 // Service Worker — cachea la app para que funcione sin conexión.
 // Desde v16 también guarda los trozos de mapa que vas viendo (caché
 // msp-tiles), así el mapa de tus zonas funciona sin internet.
-const CACHE = 'motosportpro-v31';
+const CACHE = 'motosportpro-v32';
 const TILES = 'msp-tiles';
 const TILES_MAX = 3000;   // tope de trozos guardados
 const ASSETS = [
@@ -113,6 +113,15 @@ self.addEventListener('fetch', e => {
         return new Response(r.status === 204 ? null : cuerpo, { status: r.status, headers: h });
       } catch (err) { if (hit) return hit; throw err; }
     }));
+    return;
+  }
+
+  // Fotos de la tienda: se guardan al verlas, no al instalar (600 KB)
+  if (url.includes('/img/tienda/')) {
+    e.respondWith(caches.open(CACHE).then(c => c.match(url).then(hit => hit || fetch(e.request).then(r => {
+      if (r.ok) e.waitUntil(c.put(url, r.clone()).catch(() => {}));
+      return r;
+    }))));
     return;
   }
 

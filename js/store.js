@@ -28,26 +28,11 @@ const PRODUCTOS = [
   { id: 'bateria',     cat: 'taller',  rz: 'motorcycle-batteries',                q: 'motorcycle battery', moto: true }
 ];
 
-// Dibujos propios (sin marcas ni fotos de catálogo). class="a" = detalle naranja
-const ICONOS = {
-  casco: '<path d="M8 27C8 16 15 9 25 9c9 0 15 6 15 15v3"/><path d="M8 27v5c0 4 3 7 7 7h11l4-5"/><path class="a" d="M40 23H25c-3 0-5 2-5 5v0c0 3 2 5 5 5h13c2 0 3-1 3-3l-1-7z"/><path d="M13 20c1-4 4-7 8-7"/>',
-  chaqueta: '<path d="M18 8l-9 5-3 16 6 1 1-7v17h22V23l1 7 6-1-3-16-9-5"/><path d="M18 8c1 4 11 4 12 0"/><path class="a" d="M24 12v28"/><path class="a" d="M17 30h3M28 30h3"/>',
-  guantes: '<path d="M15 28V13a2.5 2.5 0 015 0v9M20 21V10a2.500 2.500 0 015 0v11M25 21V11a2.500 2.500 0 015 0v11M30 23v-7a2.500 2.500 0 015 0v15c0 3-1 5-3 7H18l-9-12c-1-3 2-5 4-3l2 3"/><path class="a" d="M17 43h16v-5H17z"/>',
-  botas: '<path d="M15 7h13v19c0 2 1 3 3 4l6 2c3 1 4 3 4 6v2H13c-1 0-2-1-2-2 0-5 4-7 4-12z"/><path class="a" d="M15 14h13M15 21h13"/><path d="M11 36h30"/>',
-  lluvia: '<path d="M14 25a8 8 0 011-16 11 11 0 0120 3 7 7 0 010 13z"/><path class="a" d="M16 31l-3 8M25 31l-3 8M34 31l-3 8"/>',
-  intercom: '<path d="M10 28v-5a14 14 0 0128 0v5"/><rect x="7" y="26" width="8" height="12" rx="3"/><rect x="33" y="26" width="8" height="12" rx="3"/><path class="a" d="M37 38c0 3-3 5-7 5h-4"/><circle class="a" cx="24" cy="43" r="1.500"/>',
-  soporte: '<rect x="15" y="5" width="18" height="29" rx="3.500"/><path class="a" d="M24 12l5 12-5-3-5 3z"/><path d="M11 14v11M37 14v11M11 19.500h4M33 19.500h4M24 34v5"/><path d="M12 42h24"/><circle cx="24" cy="42" r="3"/>',
-  camara: '<rect x="6" y="14" width="36" height="24" rx="5"/><path d="M13 14v-3h7v3"/><circle cx="27" cy="26" r="8"/><circle class="a" cx="27" cy="26" r="3"/><path class="a" d="M12 21h3"/>',
-  candado: '<rect x="10" y="21" width="28" height="20" rx="4"/><path d="M16 21v-5a8 8 0 0116 0v5"/><circle class="a" cx="24" cy="29" r="2.500"/><path class="a" d="M24 31.500V36"/>',
-  neumaticos: '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/><circle class="a" cx="24" cy="24" r="3"/><path class="a" d="M24 13v8M24 27v8M13 24h8M27 24h8"/><path d="M24 6v3M36.700 11.300l-2 2M42 24h-3M36.700 36.700l-2-2M24 42v-3M11.300 36.700l2-2M6 24h3M11.300 11.300l2 2"/>',
-  pastillas: '<circle cx="21" cy="25" r="15"/><circle cx="21" cy="25" r="5"/><path d="M21 14.500v0M11 25v0M21 35.500v0M14 18v0M14 32v0" stroke-width="3.500"/><path class="a" d="M29 8c7 3 12 9 12 17s-4 13-10 16l-3-6c4-2 6-6 6-10s-3-9-7-11z"/>',
-  cadena: '<rect x="4" y="18" width="18" height="12" rx="6"/><rect x="26" y="18" width="18" height="12" rx="6"/><circle cx="10" cy="24" r="1.800"/><circle cx="38" cy="24" r="1.800"/><path class="a" d="M16 24h16"/><circle class="a" cx="16" cy="24" r="1.800"/><circle class="a" cx="32" cy="24" r="1.800"/>',
-  aceite: '<path d="M13 16h15l8 7v16a3 3 0 01-3 3H13a3 3 0 01-3-3V19a3 3 0 013-3z"/><path d="M15 16V8h9v8M15 11h9"/><path class="a" d="M23 24c3 4 5 6 5 8.500a5 5 0 01-10 0C18 30 20 28 23 24z"/>',
-  filtroAire: '<path d="M10 14c0-3 6-6 14-6s14 3 14 6v20c0 3-6 6-14 6s-14-3-14-6z"/><path d="M10 14c0 3 6 6 14 6s14-3 14-6"/><path class="a" d="M15 23v11M21 25v11M27 25v11M33 23v11"/>',
-  bujias: '<path d="M21 5h6v8h-6zM19 13h10v8H19zM16 21h16v7H16zM20 28h8v9h-8z"/><path d="M20 31h8M20 34h8"/><path class="a" d="M24 37v3M20 44h8v-4"/>',
-  refrigerante: '<path d="M20 28V10a4 4 0 018 0v18a8 8 0 11-8 0z"/><circle class="a" cx="24" cy="34" r="3.500"/><path class="a" d="M24 30V17"/><path d="M33 12h5M33 18h4M33 24h5"/>',
-  bateria: '<rect x="6" y="15" width="36" height="24" rx="3"/><path d="M11 15v-4h7v4M30 15v-4h7v4"/><path d="M11 21h6M34 18v6M31 21h6"/><path class="a" d="M25 20l-5 8h7l-4 8"/>'
-};
+// Fotos: img/tienda/<id>.webp (gen_fotos_tienda.py; autores en legal.html).
+// Punto de la foto que no se puede recortar en la ficha cuadrada (por defecto, el centro)
+const ENCUADRE = { aceite: '18%', pastillas: '22%', camara: '38%', cadena: '88%', soporte: '55%', bujias: '45%' };
+const SECCIONES = ['equipo', 'extras', 'taller'];
+const DESTACADO = 'casco';   // ficha grande que abre la sección de equipo
 
 const Store = {
   FOTOS_KEY: 'msp_tienda_fotos',
@@ -102,28 +87,31 @@ const Store = {
     return u.href;
   },
 
-  // Desde «Mi Moto»: abre la tienda en la pieza gastada
+  // Desde «Mi Moto»: abre la tienda con la pieza gastada
   abrirEn(id) {
     this.filtro = 'todo';
     cambiarVista('tienda');
     const el = document.querySelector(`.shop-item[data-id="${id}"]`);
-    if (!el) return;
-    el.scrollIntoView({ block: 'center' });
-    el.classList.add('destacada');
-    setTimeout(() => el.classList.remove('destacada'), 2600);
+    if (el) el.scrollIntoView({ block: 'center' });
+    this.abrirFicha(id);
+  },
+
+  _foto(p, extra = '') {
+    return `<img src="img/tienda/${p.id}.webp" width="880" height="660" alt="" decoding="async" ${extra}>`;
   },
 
   render() {
     const cont = document.getElementById('store-grid');
     if (!cont) return;
-    const t = k => i18n.t(k), amazon = !this.instalada(), moto = this.moto();
+    const t = k => i18n.t(k), moto = this.moto();
 
     // Filtros por tipo
     const chips = document.getElementById('store-chips');
     chips.innerHTML = '';
-    ['todo', 'equipo', 'extras', 'taller'].forEach(f => {
+    ['todo', ...SECCIONES].forEach(f => {
       const b = document.createElement('button');
       b.className = 'chip' + (this.filtro === f ? ' on' : '');
+      b.setAttribute('aria-pressed', this.filtro === f);
       b.textContent = t('tcat_' + f);
       b.addEventListener('click', () => { this.filtro = f; this.render(); });
       chips.appendChild(b);
@@ -131,27 +119,56 @@ const Store = {
 
     // Moto del usuario (textContent: el nombre lo escribe la persona)
     const aviso = document.getElementById('store-moto');
-    aviso.textContent = moto ? `🏍️ ${t('tienda_para')} ${moto}. ${t('tienda_comprueba')}` : `🏍️ ${t('tienda_pon_moto')}`;
+    aviso.textContent = moto ? `${t('tienda_para')} ${moto}. ${t('tienda_comprueba')}` : t('tienda_pon_moto');
     aviso.onclick = moto ? null : () => cambiarVista('moto');
     aviso.classList.toggle('enlace', !moto);
 
-    const btn = (clase, href, txt) =>
-      `<a class="shop-btn ${clase}" href="${href.replace(/&/g, '&amp;').replace(/"/g, '%22')}" target="_blank" rel="noopener sponsored nofollow">${txt}</a>`;
-    cont.innerHTML = PRODUCTOS.filter(p => this.filtro === 'todo' || p.cat === this.filtro).map(p => `
-      <article class="shop-item" data-id="${p.id}">
-        <div class="shop-ico"><svg viewBox="0 0 48 48" aria-hidden="true">${ICONOS[p.id]}</svg></div>
-        <div class="shop-txt">
-          <h3>${t('p_' + p.id)}</h3>
-          <p>${t('pt_' + p.id)}</p>
-        </div>
-        <div class="shop-btns">
-          ${btn('revzilla', this.linkRevzilla(p), 'RevZilla')}
-          ${btn('ebay', this.linkEbay(p), 'eBay')}
-          ${amazon ? btn('amazon', this.linkAmazon(p), 'Amazon') : ''}
-        </div>
-      </article>`).join('');
+    cont.innerHTML = SECCIONES.filter(c => this.filtro === 'todo' || c === this.filtro).map(c => `
+      <h3 class="shop-sec">${t('tcat_' + c)}</h3>
+      <div class="shop-lista">${PRODUCTOS.filter(p => p.cat === c).map(p => `
+        <button type="button" class="shop-item${p.id === DESTACADO ? ' grande' : ''}" data-id="${p.id}" aria-haspopup="dialog">
+          ${this._foto(p, `loading="lazy" style="object-position:${ENCUADRE[p.id] || '50%'} 50%"`)}
+          <span>${t('p_' + p.id)}</span>
+        </button>`).join('')}
+      </div>`).join('');
+    cont.querySelectorAll('.shop-item').forEach(b =>
+      b.addEventListener('click', () => this.abrirFicha(b.dataset.id)));
 
     // Frase exacta que Amazon obliga a mostrar (solo si hay código)
-    document.getElementById('store-amazon').style.display = CONFIG.AMAZON_TAG && amazon ? '' : 'none';
+    document.getElementById('store-amazon').style.display = CONFIG.AMAZON_TAG && !this.instalada() ? '' : 'none';
+  },
+
+  // Ficha del producto: foto grande, en qué fijarse y las tiendas
+  abrirFicha(id) {
+    const p = PRODUCTOS.find(x => x.id === id), d = document.getElementById('store-ficha');
+    if (!p || !d) return;
+    const t = k => i18n.t(k), moto = p.moto && this.moto();
+    const btn = (clase, href, txt) =>
+      `<a class="shop-btn ${clase}" href="${href.replace(/&/g, '&amp;').replace(/"/g, '%22')}" target="_blank" rel="noopener sponsored nofollow">${txt}</a>`;
+    d.innerHTML = `
+      <div class="ficha-foto">${this._foto(p)}
+        <button type="button" class="ficha-x" aria-label="${t('install_cerrar')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="ficha-txt">
+        <h3 id="ficha-nombre">${t('p_' + p.id)}</h3>
+        <h4>${t('tienda_fijate')}</h4>
+        <p>${t('pt_' + p.id)}</p>
+        <p class="ficha-moto" hidden></p>
+        <div class="shop-btns">
+          ${btn('revzilla', this.linkRevzilla(p), t('tienda_ver') + ' RevZilla')}
+          ${btn('ebay', this.linkEbay(p), 'eBay')}
+          ${this.instalada() ? '' : btn('amazon', this.linkAmazon(p), 'Amazon')}
+        </div>
+        <p class="ficha-nota">${t('tienda_foto')} ${t('tienda_comision')}</p>
+      </div>`;
+    if (moto) {
+      const m = d.querySelector('.ficha-moto');
+      m.textContent = `${t('tienda_para')} ${moto}. ${t('tienda_comprueba')}`;
+      m.hidden = false;
+    }
+    d.querySelector('.ficha-x').onclick = () => d.close();
+    d.onclick = e => { if (e.target === d) d.close(); };   // tocar fuera la cierra
+    if (!d.open) d.showModal();
+    d.scrollTop = 0;
   }
 };

@@ -906,6 +906,9 @@ Object.assign(I18N.it, {
 
 // --- Tienda (v0.29): nombre y consejo de cada producto ---
 Object.assign(I18N.es, {
+  tienda_fijate: "En qué fijarte",
+  tienda_ver: "Ver en",
+  tienda_foto: "Foto orientativa: el modelo y el precio los ves en la tienda.",
   tienda_sub: "Equipo y piezas, con lo que hay que mirar antes de comprar.",
   tienda_comision: "Si compras desde estos enlaces, podemos ganar una comisión. A ti no te cuesta más.",
   tienda_legal: "Privacidad y comisiones",
@@ -953,6 +956,9 @@ Object.assign(I18N.es, {
   pt_bateria: "Comprueba medidas y lado del positivo. Si es de litio, usa cargador para litio."
 });
 Object.assign(I18N.en, {
+  tienda_fijate: "What to look for",
+  tienda_ver: "Shop at",
+  tienda_foto: "Photo for illustration: models and prices are on the store’s site.",
   tienda_sub: "Gear and parts, with what to check before you buy.",
   tienda_comision: "If you buy through these links we may earn a commission, at no extra cost to you.",
   tienda_legal: "Privacy & commissions",
@@ -1000,6 +1006,9 @@ Object.assign(I18N.en, {
   pt_bateria: "Check size and which side the positive is on. Lithium needs a lithium charger."
 });
 Object.assign(I18N.de, {
+  tienda_fijate: "Worauf du achten solltest",
+  tienda_ver: "Ansehen bei",
+  tienda_foto: "Beispielfoto: Modelle und Preise siehst du im Shop.",
   tienda_sub: "Ausrüstung und Teile, mit dem, worauf du vor dem Kauf achten solltest.",
   tienda_comision: "Wenn du über diese Links kaufst, erhalten wir eventuell eine Provision. Für dich wird es nicht teurer.",
   tienda_legal: "Datenschutz und Provisionen",
@@ -1047,6 +1056,9 @@ Object.assign(I18N.de, {
   pt_bateria: "Prüfe Maße und Lage des Pluspols. Lithium braucht ein Lithium-Ladegerät."
 });
 Object.assign(I18N.fr, {
+  tienda_fijate: "Ce qu’il faut vérifier",
+  tienda_ver: "Voir sur",
+  tienda_foto: "Photo d’illustration : modèles et prix sont affichés chez le vendeur.",
   tienda_sub: "Équipement et pièces, avec ce qu’il faut vérifier avant d’acheter.",
   tienda_comision: "Si vous achetez via ces liens, nous pouvons toucher une commission, sans surcoût pour vous.",
   tienda_legal: "Confidentialité et commissions",
@@ -1094,6 +1106,9 @@ Object.assign(I18N.fr, {
   pt_bateria: "Vérifiez les dimensions et le côté du plus. Le lithium demande un chargeur lithium."
 });
 Object.assign(I18N.it, {
+  tienda_fijate: "A cosa fare attenzione",
+  tienda_ver: "Vedi su",
+  tienda_foto: "Foto indicativa: modelli e prezzi li trovi nel negozio.",
   tienda_sub: "Equipaggiamento e ricambi, con cosa controllare prima di comprare.",
   tienda_comision: "Se acquisti da questi link potremmo ricevere una commissione, senza costi in più per te.",
   tienda_legal: "Privacy e commissioni",
@@ -1167,6 +1182,8 @@ const i18n = {
 
   // Sustituye el texto de todo elemento con data-i18n="clave"
   aplicar() {
+    const cod = document.getElementById('lang-cod');
+    if (cod) cod.textContent = this.lang.toUpperCase();
     document.querySelectorAll('[data-i18n]').forEach(el => {
       el.textContent = this.t(el.dataset.i18n);
     });

@@ -22,7 +22,7 @@
 <main>
   <div class="cab"><a id="volver" href="./index.html">← Back to the app</a><select id="idioma" aria-label="Language"></select></div>
   <div id="texto"></div>
-  <p>2026-12-26</p>
+  <p>2026-12-27</p>
 </main>
 <script>
 const T = {
@@ -55,6 +55,13 @@ const T = {
     "Cuando pulsas una tienda",
     [
      "El enlace lleva un código nuestro y el tipo de producto. En eBay y Amazon, la búsqueda puede incluir la marca, el modelo y el año de tu moto. Desde ahí se aplican las normas de esa tienda y de su red de afiliados, que pueden usar cookies para saber que llegaste desde aquí."
+    ]
+   ],
+   [
+    "Fotos de la tienda",
+    [
+     "Son fotos reales, pero orientativas: no muestran el artículo exacto que verás en cada tienda. Las marcas y personas que aparecen no patrocinan ni recomiendan esta app. Hemos recortado y retocado las fotos.",
+     "Autores: @FOTOS"
     ]
    ],
    [
@@ -97,6 +104,13 @@ const T = {
     ]
    ],
    [
+    "Shop photos",
+    [
+     "They are real photos, for illustration only: they do not show the exact item you will find in each store. The brands and people shown do not sponsor or endorse this app. We cropped and retouched the photos.",
+     "Photographers: @FOTOS"
+    ]
+   ],
+   [
     "Contact",
     [
      "Write to us at"
@@ -133,6 +147,13 @@ const T = {
     "Wenn du einen Shop antippst",
     [
      "Der Link enthält unseren Code und die Produktart. Bei eBay und Amazon kann die Suche Marke, Modell und Baujahr deines Motorrads enthalten. Ab dann gelten die Regeln des Shops und seines Partnernetzwerks, die Cookies nutzen können, um zu erkennen, dass du von hier kommst."
+    ]
+   ],
+   [
+    "Fotos im Shop",
+    [
+     "Es sind echte Fotos, aber nur Beispiele: Sie zeigen nicht den genauen Artikel im jeweiligen Shop. Die gezeigten Marken und Personen sponsern oder empfehlen diese App nicht. Wir haben die Fotos zugeschnitten und bearbeitet.",
+     "Fotografen: @FOTOS"
     ]
    ],
    [
@@ -175,6 +196,13 @@ const T = {
     ]
    ],
    [
+    "Photos de la boutique",
+    [
+     "Ce sont de vraies photos, à titre d’illustration : elles ne montrent pas l’article exact de chaque boutique. Les marques et personnes visibles ne parrainent ni ne recommandent cette app. Nous avons recadré et retouché les photos.",
+     "Auteurs : @FOTOS"
+    ]
+   ],
+   [
     "Contact",
     [
      "Écrivez-nous sur"
@@ -214,6 +242,13 @@ const T = {
     ]
    ],
    [
+    "Foto del negozio",
+    [
+     "Sono foto reali, ma indicative: non mostrano l’articolo esatto di ogni negozio. I marchi e le persone visibili non sponsorizzano né consigliano questa app. Abbiamo ritagliato e ritoccato le foto.",
+     "Autori: @FOTOS"
+    ]
+   ],
+   [
     "Contatti",
     [
      "Scrivici su"
@@ -223,6 +258,27 @@ const T = {
  }
 };
 const CONTACTO = 'https://github.com/hugoibel/MotoSportPro/issues';
+const FOTOS = [
+  ["Furknsaglam", "https://www.pexels.com/photo/16085287/", "Pexels"],
+  ["Tiwi Riders", "https://www.pexels.com/photo/27826689/", "Pexels"],
+  ["Luis Becerra", "https://www.pexels.com/photo/12993737/", "Pexels"],
+  ["Love Deep", "https://www.pexels.com/photo/20662856/", "Pexels"],
+  ["Victor Armas", "https://www.pexels.com/photo/12731259/", "Pexels"],
+  ["Slava Kol", "https://www.pexels.com/photo/33959722/", "Pexels"],
+  ["Ivan Oboleninov", "https://www.pexels.com/photo/4513011/", "Pexels"],
+  ["Ömer Bülbül", "https://www.pexels.com/photo/25972774/", "Pexels"],
+  ["Alex Hoces", "https://www.pexels.com/photo/11745734/", "Pexels"],
+  ["Ardit Mbrati", "https://www.pexels.com/photo/16439606/", "Pexels"],
+  ["lil artsy", "https://www.pexels.com/photo/1683406/", "Pexels"],
+  ["Nguyễn Bin Exciter", "https://www.pexels.com/photo/37811511/", "Pexels"],
+  ["Love Deep", "https://www.pexels.com/photo/26558684/", "Pexels"],
+  ["Benjamin Walsham", "https://www.pexels.com/photo/11074558/", "Pexels"],
+  ["Harvey Tan Villarino", "https://www.pexels.com/photo/9562264/", "Pexels"],
+  ["cnrdmroglu", "https://www.pexels.com/photo/29814407/", "Pexels"],
+  ["Ralf Schumacher", "https://commons.wikimedia.org/wiki/File:Spark-plug01.jpeg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"],
+  ["Philsacor", "https://commons.wikimedia.org/wiki/File:Motorcycle_battery.jpg", "CC0"]
+];
+const enlace = (href, txt) => { const a = document.createElement('a'); a.href = href; a.textContent = txt; return a; };
 function pinta(l) {
   const d = T[l], c = document.getElementById('texto');
   document.documentElement.lang = l; document.title = 'MotoSportPro — ' + d.t;
@@ -233,7 +289,10 @@ function pinta(l) {
   d.s.forEach(([h, ps], i) => {
     el('h2', h);
     ps.forEach(p => {
-      const e = el('p', p);
+      const e = el('p', p.replace('@FOTOS', ''));
+      if (p.includes('@FOTOS')) FOTOS.forEach(([autor, url, lic, urlLic], n) => {
+        e.append(n ? ' · ' : '', enlace(url, autor), ' (', urlLic ? enlace(urlLic, lic) : lic, ')');
+      });
       if (i === d.s.length - 1) { const a = document.createElement('a'); a.href = CONTACTO; a.textContent = 'github.com/hugoibel/MotoSportPro'; e.append(' ', a, '.'); }
     });
   });
