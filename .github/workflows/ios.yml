@@ -55,11 +55,16 @@ jobs:
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
           xcrun simctl privacy "$ID" grant location com.kinroar.app
           xcrun simctl location "$ID" set 25.7743,-80.1937
-          mkdir -p fotos; SECONDS=0
+          mkdir -p fotos; SECONDS=0; touch consola.log
+          xcrun simctl io "$ID" screenshot calentar.png > /dev/null 2>&1   # la primera tarda
           xcrun simctl launch --console-pty "$ID" com.kinroar.app > consola.log 2>&1 &
-          for s in 4 8 16 24 36 50; do
-            while [ $SECONDS -lt $s ]; do sleep 1; done
-            xcrun simctl io "$ID" screenshot "fotos/$s.png" > /dev/null 2>&1
+          # La app escribe "foto=..." en cada paso y aquí se hace la captura
+          HECHAS=" "
+          while [ $SECONDS -lt 150 ] && ! grep -q "KRTEST fin" consola.log; do
+            for n in $(grep -oE "KRTEST foto=[a-z]+" consola.log | cut -d= -f2 | sort -u); do
+              case "$HECHAS" in *" $n "*) ;; *) sleep 1; xcrun simctl io "$ID" screenshot "fotos/$n.png" > /dev/null 2>&1; HECHAS="$HECHAS$n ";; esac
+            done
+            sleep 1
           done
           grep -oE "KRTEST [^\"]*" consola.log | sort -u || true
           xcrun simctl spawn "$ID" launchctl list | grep com.kinroar.app && echo "SIGUE_VIVA"

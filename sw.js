@@ -27,7 +27,7 @@ const ASSETS = [
   './js/store.js',
   './js/backup.js',
   './js/premium.js',
-  './js/nativa.js',
+  './js/ubicacion.js', './js/nativa.js',
   './js/garage.js',
   './js/fuel.js',
   './js/events.js',

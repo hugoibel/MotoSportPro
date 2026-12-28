@@ -37,7 +37,12 @@ const Nativa = {
     document.body.appendChild(m);
     this._marco = m;
   },
-  cerrar() { if (this._marco) { this._marco.remove(); this._marco = null; } },
+  cerrar() {
+    if (!this._marco) return;
+    const w = this._marco.contentWindow;
+    if (w && w._soltarGps) w._soltarGps();
+    this._marco.remove(); this._marco = null;
+  },
 
   async navegar(d) {
     if (this._yendo) return;

@@ -14,10 +14,13 @@ public class NavegacionPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDel
     public let jsName = "Navegacion"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "iniciar", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "parar", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "parar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "ubicar", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "dejarUbicar", returnType: CAPPluginReturnPromise)
     ]
 
     private let ubicacion = CLLocationManager()
+    private var siguiendo = false             // la web quiere la posición (js/ubicacion.js)
     private var pendiente: CAPPluginCall?     // esperando el permiso de ubicación
     private var ocupado = false
     private var claveLista = false
@@ -27,7 +30,12 @@ public class NavegacionPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDel
     private var conVoz = true
     private var ultimoAviso = Date.distantPast
 
-    override public func load() { ubicacion.delegate = self }
+    override public func load() {
+        ubicacion.delegate = self
+        ubicacion.desiredAccuracy = kCLLocationAccuracyBestForNavigation
+        ubicacion.activityType = .automotiveNavigation
+        ubicacion.pausesLocationUpdatesAutomatically = false
+    }
 
     // MARK: - Métodos que llama la web
 
@@ -55,7 +63,57 @@ public class NavegacionPlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDel
         }
     }
 
+    // MARK: - Posición para la web
+
+    @objc func ubicar(_ call: CAPPluginCall) {
+        let fondo = call.getBool("fondo") ?? false
+        DispatchQueue.main.async {
+            self.siguiendo = true
+            self.ubicacion.allowsBackgroundLocationUpdates = fondo
+            self.seguir()
+            call.resolve()
+        }
+    }
+
+    @objc func dejarUbicar(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            self.siguiendo = false
+            self.ubicacion.allowsBackgroundLocationUpdates = false
+            self.ubicacion.stopUpdatingLocation()
+            call.resolve()
+        }
+    }
+
+    private func seguir() {
+        guard siguiendo else { return }
+        switch ubicacion.authorizationStatus {
+        case .notDetermined: ubicacion.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse, .authorizedAlways: ubicacion.startUpdatingLocation()
+        default: notifyListeners("posicionError", data: ["code": 1])
+        }
+    }
+
+    public func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard siguiendo, let p = locations.last, p.horizontalAccuracy >= 0 else { return }
+        var d: [String: Any] = [
+            "lat": p.coordinate.latitude, "lng": p.coordinate.longitude,
+            "precision": p.horizontalAccuracy, "hora": p.timestamp.timeIntervalSince1970 * 1000
+        ]
+        // Negativo significa "no se sabe"
+        if p.verticalAccuracy > 0 { d["altitud"] = p.altitude; d["precisionAltitud"] = p.verticalAccuracy }
+        if p.speed >= 0 { d["velocidad"] = p.speed }
+        if p.course >= 0 { d["rumbo"] = p.course }
+        notifyListeners("posicion", data: d)
+    }
+
+    public func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        let codigo = (error as? CLError)?.code
+        if codigo == .locationUnknown { return }          // aún buscando satélites
+        notifyListeners("posicionError", data: ["code": codigo == .denied ? 1 : 2])
+    }
+
     public func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        if manager.authorizationStatus != .notDetermined { seguir() }
         guard let call = pendiente, manager.authorizationStatus != .notDetermined else { return }
         pendiente = nil
         trasPermiso(call)
