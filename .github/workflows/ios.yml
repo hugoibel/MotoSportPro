@@ -68,13 +68,25 @@ jobs:
           done
           grep -oE "KRTEST [^\"]*" consola.log | sort -u || true
           xcrun simctl spawn "$ID" launchctl list | grep com.kinroar.app && echo "SIGUE_VIVA"
-          grep -iE "fatal|exception|crash" consola.log | head -5 || true
-          sips -Z 900 fotos/*.png > /dev/null
+          FALLO=0
+          if ! grep -q "KRTEST fin" consola.log; then
+            FALLO=1; echo "NO TERMINO. Lo que dijo la app:"; tail -c 3000 consola.log
+            xcrun simctl io "$ID" screenshot fotos/fallo.png > /dev/null 2>&1 || true
+            for c in $(ls -t ~/Library/Logs/DiagnosticReports/App*.ips 2>/dev/null | head -1); do
+              echo "CIERRE"; python3 -c "
+          import json,sys
+          d=json.loads(open(sys.argv[1]).read().split(chr(10),1)[1])
+          print(d.get('exception'),d.get('termination'),d.get('asi'))
+          for f in d['threads'][d.get('faultingThread',0)]['frames'][:15]: print(f.get('symbol'),f.get('sourceFile'),f.get('sourceLine'))" "$c"
+            done
+          fi
+          sips -Z 900 fotos/*.png > /dev/null 2>&1 || true
           # Copia pequeña en el registro, para verlas sin descargar nada
-          for f in fotos/*.png; do
+          for f in $(ls fotos/*.png 2>/dev/null); do
             sips -s format jpeg -s formatOptions 60 "$f" --out m.jpg > /dev/null
             echo "FOTO $(basename "$f" .png)"; base64 -i m.jpg | fold -w 2000; echo "FINFOTO"
           done
+          exit $FALLO
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'fotos-${{ matrix.mac }}', path: 'app/ios/App/fotos/', if-no-files-found: ignore, retention-days: 5 }
