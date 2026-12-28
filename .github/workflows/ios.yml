@@ -11,7 +11,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   ios:
-    runs-on: macos-26
+    # Dos colas distintas: si no hay Mac libre en una, vale la otra
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mac: macos-26, arch: arm64 }
+          - { mac: macos-15-intel, arch: x86_64 }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -30,10 +37,13 @@ jobs:
       - name: Compilar
         working-directory: app/ios/App
         run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          [ -z "$X" ] || echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"
+          [ -z "$X" ] || export DEVELOPER_DIR="$X/Contents/Developer"
           xcodebuild -version
           set -o pipefail
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=${{ matrix.arch }} \
             KINROAR_IOS_KEY="AIza$(printf 'x%.0s' {1..35})" CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 \
             || { grep -E "error:|warning: .*(Navegacion|KinRoar)" build.log | sort -u | head -40; tail -15 build.log; exit 1; }
           grep -E "warning:.*" build.log | grep -E "Navegacion|KinRoar" | sort -u | head || true
@@ -57,4 +67,4 @@ jobs:
           sips -Z 900 fotos/*.png > /dev/null
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: fotos, path: 'app/ios/App/fotos/', if-no-files-found: ignore, retention-days: 5 }
+        with: { name: 'fotos-${{ matrix.mac }}', path: 'app/ios/App/fotos/', if-no-files-found: ignore, retention-days: 5 }
