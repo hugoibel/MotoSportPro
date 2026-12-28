@@ -1,0 +1,60 @@
+name: iPhone (compilar y probar)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['app/ios/**', 'app/pruebas/**', 'app/package*.json', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Preparar
+        working-directory: app
+        run: |
+          npm ci
+          # Clave FALSA: aquí solo se comprueba que todo encaja
+          KINROAR_WEB_KEY="AIza$(printf 'x%.0s' {1..35})" node preparar.js
+          cp pruebas/simulador.js www/js/simulador.js
+          sed -i '' 's#</body>#<script src="js/simulador.js"></script></body>#' www/index.html
+          npx cap sync ios
+      - name: Compilar
+        working-directory: app/ios/App
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 \
+            KINROAR_IOS_KEY="AIza$(printf 'x%.0s' {1..35})" CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 \
+            || { grep -E "error:|warning: .*(Navegacion|KinRoar)" build.log | sort -u | head -40; tail -15 build.log; exit 1; }
+          grep -E "warning:.*" build.log | grep -E "Navegacion|KinRoar" | sort -u | head || true
+      - name: Probar en un iPhone simulado
+        working-directory: app/ios/App
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl privacy "$ID" grant location com.kinroar.app
+          xcrun simctl location "$ID" set 25.7743,-80.1937
+          mkdir -p fotos; SECONDS=0
+          xcrun simctl launch --console-pty "$ID" com.kinroar.app > consola.log 2>&1 &
+          for s in 4 8 16 24 36 50; do
+            while [ $SECONDS -lt $s ]; do sleep 1; done
+            xcrun simctl io "$ID" screenshot "fotos/$s.png" > /dev/null 2>&1
+          done
+          grep -oE "KRTEST [^\"]*" consola.log | sort -u || true
+          xcrun simctl spawn "$ID" launchctl list | grep com.kinroar.app && echo "SIGUE_VIVA"
+          grep -iE "fatal|exception|crash" consola.log | head -5 || true
+          sips -Z 900 fotos/*.png > /dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fotos, path: 'app/ios/App/fotos/', if-no-files-found: ignore, retention-days: 5 }
